@@ -49,7 +49,7 @@ export class JaarVergelijkenLegenda extends Legenda {
     }
     ld.totals = [
       { naam: "netto verschil", bedrag: this.geld(b.nettoInkomen) },
-      { naam: "netto percentage", bedrag: this.percentage((b.nettoInkomen / b.brutoloon1) * 100) },
+      { naam: "netto percentage", bedrag: this.percentage((b.nettoInkomen / inkomen) * 100) },
     ];
     return ld;
   }

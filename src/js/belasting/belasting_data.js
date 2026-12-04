@@ -21,26 +21,25 @@
 */
 
 const TABEL = {
-  PD2026: {
-    // Kindgebonden budget
-    // https://www.rijksfinancien.nl/memorie-van-toelichting/2027/OWB/XV
+  2027: {
     TslgTP: 8.05,
     DrempelinkomenKGB: 30910,
-    VerhoogdDrempelInkomen: 9650, // 40.560
-    Kind1: 2653,
-    kindVolgend: 2653,
-    VH12Plus: 729,
-    VH16Plus: 976,
+    VerhoogdDrempelInkomen: 9650,
+    // maxKgb
+    Kind1: 2716,
+    kindVolgend: 2716,
+    VH12Plus: 743,
+    VH16Plus: 990,
     VHgeenTP: 3505,
     // afbouwpercentage voor ouders met een toetsingsinkomen
-    afhInk: 61917,
+    // afhInk: 0,
     //afbouwfactor: 0.9005, // factor is: 0.0995,
     // Zorgtoeslag
-    Drempel: 29736,
-    BDA: 0.1373,
-    BDMT: 0.1373,
-    MaxAlleen: 1631, //  2119(SP) - 0.01912 (TDA) * 29736(Drempel)
-    MaxPartner: 3123, // 2119 * 2 - 0.04289 (TDMT) * 29736
+    Drempel: 30910,
+    BDA: 0.1376,
+    BDMT: 0.1376,
+    MaxAlleen: 1689, //  2286(SP) - 0.0193 (TDA) * 30910(Drempel)
+    MaxPartner: 3240, // 2286 * 2 - 0.04307 (TDMT) * 30910
   },
   2026: {
     // Kindgebonden budget
@@ -138,11 +137,11 @@ const TABEL = {
 // Huurtoeslag
 
 const HT = {
-  PD2026: {
-    MaxHuur: 932.93,
-    AftopA: 713.02,
-    AftopB: 764.14,
-    KwKrtGrns: 498.2,
+  2027: {
+    MaxHuur: 959.71,
+    AftopA: 740.12,
+    AftopB: 793.18,
+    KwKrtGrns: 517.14,
     AfbPercEPH: 0.27,
     AfbPercMPH: 0.22,
   },
@@ -183,34 +182,34 @@ const HT = {
 // Huurtoeslag
 
 const HTBP = {
-  PD2026: {
+  2027: {
     EPH: {
       "Factor a": 0,
       "Factor b": 0,
-      MinInkGr: 23425,
-      TaakStBedr: -48.15,
-      MinNrmHr: 250.67,
+      MinInkGr: 24150,
+      TaakStBedr: -47.57,
+      MinNrmHr: 260.27,
     },
     EPHAOW: {
       "Factor a": 0,
       "Factor b": 0,
-      MinInkGr: 23425,
-      TaakStBedr: -48.15,
-      MinNrmHr: 250.67,
+      MinInkGr: 24150,
+      TaakStBedr: -47.57,
+      MinNrmHr: 260.27,
     },
     MPH: {
       "Factor a": 0,
       "Factor b": 0,
-      MinInkGr: 31500,
-      TaakStBedr: -48.15,
-      MinNrmHr: 248.86,
+      MinInkGr: 32475,
+      TaakStBedr: -47.57,
+      MinNrmHr: 258.46,
     },
     MPHAOW: {
       "Factor a": 0,
       "Factor b": 0,
-      MinInkGr: 31500,
-      TaakStBedr: -48.15,
-      MinNrmHr: 248.86,
+      MinInkGr: 32475,
+      TaakStBedr: -47.57,
+      MinNrmHr: 258.46,
     },
   },
   2026: {
@@ -370,16 +369,16 @@ const HTBP = {
 // Inkomsten afhankelijk combinatie korting
 // https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2025
 const IACK = {
-  PD2026: {
+  2027: {
     H: {
-      MinAInk: 6086,
+      MinAInk: 6336,
       InkKorting: 0.1145,
-      MaxInkAfKrt: 2918,
+      MaxInkAfKrt: 2927,
     },
     HAOW: {
-      MinAInk: 6086,
+      MinAInk: 6336,
       InkKorting: 0.0572,
-      MaxInkAfKrt: 1513,
+      MaxInkAfKrt: 1463,
     },
   },
   2026: {
@@ -448,10 +447,10 @@ const IACK = {
 // Kinderbijslag per kwartaal
 // https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag
 const KBS = {
-  PD2026: {
-    K05: 291.49,
-    K611: 353.95,
-    K1217: 416.41,
+  2027: {
+    K05: 298.40,
+    K611: 362.35,
+    K1217: 426.29,
   },
   2026: {
     K05: 291.49,
@@ -484,7 +483,7 @@ const KBS = {
 // Eigenwoningforfait
 // https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
 const EWF = {
-  PD2026: {
+  2027: {
     kSchuldFactor: 0.8001,
     ewf: [
       {
@@ -670,33 +669,33 @@ const EWF = {
 
 const AHK = {
   // https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/fiscale-sleuteltabel-2027.pdf
-  PD2026: {
+  2027: {
     V: [
       {
         inkomen: { van: 0, tot: 30910 },
-        maximaal: 3153,
+        maximaal: 3164,
         afbouwpunt: 0,
         afbouwfactor: 0,
       },
       {
-        inkomen: { van: 30910, tot: 78426 },
-        maximaal: 3153,
+        inkomen: { van: 30910, tot: 80819 },
+        maximaal: 3164,
         afbouwpunt: 30910,
-        afbouwfactor: 0.06398,
+        afbouwfactor: 0.0634,
       },
     ],
     AOW: [
       {
         inkomen: { van: 0, tot: 30910 },
-        maximaal: 1576,
+        maximaal: 1582,
         afbouwpunt: 0,
         afbouwfactor: 0,
       },
       {
-        inkomen: { van: 30910, tot: 78426 },
-        maximaal: 1576,
+        inkomen: { van: 30910, tot: 80819 },
+        maximaal: 1582,
         afbouwpunt: 30910,
-        afbouwfactor: 0.03195,
+        afbouwfactor: 0.0317,
       },
     ],
   },
@@ -858,56 +857,56 @@ const AHK = {
 
 const AK = {
   // https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/fiscale-sleuteltabel-2027.pdf
-  PD2026: {
+  2027: {
     V: [
       {
-        inkomen: { tot: 11965 },
+        inkomen: { tot: 12438 },
         grens: 0,
         afbouwpunt: 0,
-        afbouwfactor: 0.08324,
+        afbouwfactor: 0.08273,
       },
       {
-        inkomen: { tot: 25845 },
-        grens: 1182,
-        afbouwpunt: 11965,
-        afbouwfactor: 0.31009,
+        inkomen: { tot: 26865 },
+        grens: 1029,
+        afbouwpunt: 12438,
+        afbouwfactor: 0.30297,
       },
       {
-        inkomen: { tot: 45592 },
-        grens: 5540,
-        afbouwpunt: 25845,
-        afbouwfactor: 0.0195,
+        inkomen: { tot: 47784 },
+        grens: 5400,
+        afbouwpunt: 26865,
+        afbouwfactor: 0.01869,
       },
       {
-        inkomen: { tot: 132920 },
-        grens: 5929,
-        afbouwpunt: 47834,
+        inkomen: { tot: 136740 },
+        grens: 5791,
+        afbouwpunt: 47784,
         afbouwfactor: -0.0651,
       },
     ],
     AOW: [
       {
-        inkomen: { tot: 11965 },
+        inkomen: { tot: 12438 },
         grens: 0,
         afbouwpunt: 0,
-        afbouwfactor: 0.04156,
+        afbouwfactor: 0.041365,
       },
       {
-        inkomen: { tot: 25845 },
-        grens: 591,
-        afbouwpunt: 11965,
-        afbouwfactor: 0.15483,
+        inkomen: { tot: 26865 },
+        grens: 514,
+        afbouwpunt: 12438,
+        afbouwfactor: 0.15148,
       },
       {
-        inkomen: { tot: 45592 },
-        grens: 2770,
-        afbouwpunt: 25845,
-        afbouwfactor: 0.00974,
+        inkomen: { tot: 47784 },
+        grens: 2700,
+        afbouwpunt: 26865,
+        afbouwfactor: 0.00934,
       },
       {
-        inkomen: { tot: 132920 },
-        grens: 2964,
-        afbouwpunt: 47834,
+        inkomen: { tot: 136740 },
+        grens: 2895,
+        afbouwpunt: 47784,
         afbouwfactor: -0.0325,
       },
     ],
@@ -1192,39 +1191,39 @@ const AK = {
 
 const IB = {
   // https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/fiscale-sleuteltabel-2027.pdf
-  PD2026: {
+  2027: {
     V: [
       {
         // 2e schrijf
-        tot: 39247,
+        tot: 39337,
         // 8.17 + AOW 17.9 + Anw 0.1 + Wlz 9.65
-        percentage: 0.3623,
+        percentage: 0.3584,
       },
       {
         // 3e schrijf
-        vanaf: 39247,
-        tot: 78426,
-        percentage: 0.3816,
+        vanaf: 39337,
+        tot: 80819,
+        percentage: 0.3802,
       },
       {
         // 4e schijf
-        vanaf: 78426,
+        vanaf: 80819,
         percentage: 0.495,
       },
     ],
     AOW: [
       {
-        tot: 41637,
+        tot: 41763,
         // 8.17 +  Anw 0.1 + Wlz 9.65
-        percentage: 0.1785,
+        percentage: 0.1794,
       },
       {
-        vanaf: 41637,
-        tot: 78426,
-        percentage: 0.3756,
+        vanaf: 41763,
+        tot: 80819,
+        percentage: 0.3802,
       },
       {
-        vanaf: 78426,
+        vanaf: 80819,
         percentage: 0.495,
       },
     ],
@@ -1414,7 +1413,7 @@ const LEEFTIJDEN = {
 // Wet minimum loon
 
 const WML = {
-  PD2026: 31530.76, // + 7.5%
+  2027: 30487.43, // 15.29 per/uur
   2026: 29330.94, // 14,71 per/uur
   2025: 28712.82,
   PD2025: 28712.82,
@@ -1424,7 +1423,7 @@ const WML = {
 
 const BALKENENDENORM = 223000;
 const AVG_HUUR = {
-  PD2026: 772,
+  2027: 772,
   2026: 750,
   2025: 710,
   PD2025: 710,

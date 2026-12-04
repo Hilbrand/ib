@@ -48,7 +48,7 @@ function algemeneHeffingsKorting(jaar: string, toetsingsinkomen: number, aow: bo
   const ahkt = aow ? data.AHK[jaar].AOW : data.AHK[jaar].V;
 
   for (let ahk of ahkt) {
-    if (toetsingsinkomen < ahk.inkomen.tot) {
+    if (toetsingsinkomen <= ahk.inkomen.tot) {
       const algemeneHeffingsKorting = ahk.maximaal - (toetsingsinkomen - ahk.afbouwpunt) * ahk.afbouwfactor;
 
       return Math.round(algemeneHeffingsKorting);

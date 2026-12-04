@@ -37,10 +37,10 @@ import data from "@/js/belasting/belasting_data";
 
 const KEY_VALUE_SPLIT: string = ";";
 const DEFAULT_WOON_TYPE: WoningType = WoningType.HUUR;
-export const JAAR: string = 2026;
-export const JAAR2: string = 2025;
+export const JAAR: string = 2027;
+export const JAAR2: string = 2026;
 export const JAREN: JaarType[] = [
-  //{ value: "PD2026", label: "Prinsjesdag 2026" },
+  { value: "2027", label: "2027" },
   { value: "2026", label: "2026" },
   { value: "2025", label: "2025" },
   { value: "2024", label: "2024" },

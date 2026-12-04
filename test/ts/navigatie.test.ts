@@ -55,8 +55,8 @@ const personenJson: PersoonType[] = [
 ];
 const wonenQuery: string = "huur;123";
 const wonenJson: WonenType = { woning_type: WoningType.HUUR, huur: 123, rente: 14686.2, woz: 398000 };
-const standaardJaar: string | number = 2026;
-const standaardJaar2: string | number = 2025;
+const standaardJaar: string | number = 2027;
+const standaardJaar2: string | number = 2026;
 const grafiekOud6Query: string = "jaar;1,2;p;4;12345";
 const grafiekOud7Query: string = standaardJaar + ";jaar;1,2;p;4;12345";
 const grafiekOud9Query: string = "g;" + standaardJaar + ";jaar;1,2;100;p;4;12345";
@@ -129,7 +129,7 @@ const queryKoop: NavigatieType = {
 const jsonExpectedKoop: InvoerGegevensType = {
   tab: TabType.BI,
   personen: personenJson,
-  wonen: { woning_type: WoningType.KOOP, huur: 750, woz: 123456, rente: 5432 },
+  wonen: { woning_type: WoningType.KOOP, huur: 772, woz: 123456, rente: 5432 },
   visualisatie: visualisatieJson,
 };
 
@@ -147,7 +147,7 @@ test("half lege navigatie", () => {
     tab: TabType.BD,
     wonen: {
       woning_type: "huur",
-      huur: 750,
+      huur: 772,
       woz: 398000,
       rente: 14686.2,
     },
@@ -173,7 +173,7 @@ test("lege navigatie naar json", () => {
     personen: [{ leeftijd: "V" }],
     wonen: {
       woning_type: "huur",
-      huur: 750,
+      huur: 772,
       woz: 398000,
       rente: 14686.2,
     },
