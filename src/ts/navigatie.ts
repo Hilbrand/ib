@@ -305,9 +305,12 @@ export function jsonNaarNavigatie(json: InvoerGegevensType): NavigatieType {
 export function hashNaarQuery(hash: string): NavigatieType {
   let query: any = {};
   let key: string | undefined;
-
+  let prefix = hash.indexOf('?') + 1;
+  if (prefix < 0) {
+    return query;
+  }
   hash
-    .substring(2)
+    .substring(prefix)
     .split("&")
     .forEach((deel) => {
       const keyValue = deel.split("=");
