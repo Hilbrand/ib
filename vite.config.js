@@ -9,8 +9,7 @@ process.env.VITE_GIT_COMMIT_HASH = git.short();
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [vue()],
-  base: "",
-  publicPath: process.env.NODE_ENV === "production" ? "/ib/" : "/",
+  base: "/ib",
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

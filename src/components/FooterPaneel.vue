@@ -10,8 +10,8 @@
         </p>
         <p>
           Voor aanvullingen en/of verbeteringen kunt u terecht op
-          <a href="https://github.com/hilbrand/ib-broncode" target="_blank">https://github.com/hilbrand/ib-broncode</a>.
-          Voor vragen of hergebruik van de webpagina e-mail naar: hilbrand @ freedom.nl.
+          <a href="https://github.com/hilbrand/ib" target="_blank">https://github.com/hilbrand/ib</a>.
+          Voor vragen of hergebruik van de webpagina e-mail naar: <a href="mailto:ib@h72.nl">ib@h72.nl</a>.
         </p>
         <p>Githash: {{ gitHash }}</p>
       </n-card>

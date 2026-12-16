@@ -37,8 +37,8 @@ import data from "@/js/belasting/belasting_data";
 
 const KEY_VALUE_SPLIT: string = ";";
 const DEFAULT_WOON_TYPE: WoningType = WoningType.HUUR;
-export const JAAR: string = 2027;
-export const JAAR2: string = 2026;
+export const JAAR: string = "2027";
+export const JAAR2: string = "2026";
 export const JAREN: JaarType[] = [
   { value: "2027", label: "2027" },
   { value: "2026", label: "2026" },
@@ -250,10 +250,10 @@ export function navigatieNaarJson(query: NavigatieType): InvoerGegevensType {
 // p=<leeftijd>;<leeftijd>[(,<bruto_inkomen>)|,P<percentage>)][,<franchise>,<premiePercentage>]
 
 function persoonJsonNaarNavigatie(persoon: PersoonType) {
-  const alsVoegToe = (n: number, p: string) => (!n || n === 0 ? "" : p + n);
+  const alsVoegToe = (n: number | undefined, p: string) => (!n || n === 0 ? "" : p + n);
   const inkomen =
     persoon.inkomen_type == InkomenType.PERCENTAGE
-      ? ",P" + alsVoegToe(persoon.percentage, "")
+      ? ",P" + alsVoegToe(persoon.percentage,  "")
       : alsVoegToe(persoon.bruto_inkomen, ",");
   const pensioen =
     persoon.pensioenFranchise && persoon.pensioenFranchise !== 0
@@ -296,9 +296,34 @@ export function jsonNaarNavigatie(json: InvoerGegevensType): NavigatieType {
   };
 }
 
+/**
+ * Zet hash om naar navigatie json.
+ * Formaat: ?<key>=<waarde>[&<key>=<waarde>...]
+ * Dit voor backward compatibility omdat navigatie van #? naar ? is veranderd.
+ * Met deze functie kunnen oude parameters omgezet worden naarn nieuwe.
+ */
+export function hashNaarQuery(hash: string): NavigatieType {
+  let query: any = {};
+  let key: string | undefined;
+  hash
+    .substring(1)
+    .split("&")
+    .forEach((deel) => {
+      const keyValue = deel.split("=");
+      if (keyValue.length > 1) {
+        key = keyValue[0];
+        query[key] = keyValue[1];
+      } else if (key) {
+        query[key] += KEY_VALUE_SPLIT + deel;
+      }
+    });
+  return query;
+}
+
 export default {
   JAAR,
   JAREN,
+  hashNaarQuery,
   standaardPersoon,
   navigatieNaarJson,
   jsonNaarNavigatie,

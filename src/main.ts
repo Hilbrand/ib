@@ -16,15 +16,21 @@
  */
 
 import { createApp } from "vue";
-import { createRouter, createWebHashHistory } from "vue-router";
+import { createRouter, createWebHashHistory, createWebHistory } from "vue-router";
 import naive from "naive-ui";
 import App from "./App.vue";
 import HoofdPanel from "./components/HoofdPanel.vue";
+import { hashNaarQuery } from "./ts/navigatie.js";
 
-const routes = [{ path: "", component: HoofdPanel, props: (route) => route.query }];
+const routes = [{ path: "", component: HoofdPanel, props: (route) => {
+  if (route.hash.length > 1) {
+    route.query = hashNaarQuery(route.hash);
+  }
+  return route.query;
+}}];
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory("/ib"),
   routes,
 });
 
