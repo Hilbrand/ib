@@ -227,6 +227,20 @@ const JV_HUUR_KOLOMMEN: DataTableColumns<BeschikbaarInkomenResultaatType> = [
   NI_KOLOM,
 ];
 
+const JV_KOOP_KOLOMMEN: DataTableColumns<BeschikbaarInkomenResultaatType> = [
+  PP_KOLOM,
+  IBBOX1_KOLOM,
+  HRA_KOLOM,
+  AHK_KOLOM,
+  AK_KOLOM,
+  IACK_KOLOM,
+  NVZK_KOLOM,
+  NL_KOLOM,
+  ZT_KOLOM,
+  KGB_KOLOM,
+  NI_KOLOM,
+];
+
 const BD_KOLOMMEN: DataTableColumns<BelastingDrukResultaatType> = [AI_KOLOM, IBBOX1_KOLOM, BD_KOLOM];
 
 function anderenInkomen(persoon: PersoonType, index: number, personen: PersoonType[]): TableBaseColumn {
@@ -261,12 +275,19 @@ export function mdKoopKolommen(personen: PersoonType[]): DataTableColumns<Margin
   return mdKolommen(personen, MD_KOOP_KOLOMMEN);
 }
 
-export function vjHuurKolommen(personen: PersoonType[]): DataTableColumns<BeschikbaarInkomenResultaatType> {
-  const kolommen = [];
+function vjKolommen(
+  personen: PersoonType[],
+  overige: DataTableColumns<BeschikbaarInkomenResultaatType>
+): DataTableColumns<BeschikbaarInkomenResultaatType> {
+  return [brutoInkomen(tekstVerdiener(undefined, personen, "-")), ...overige];
+}
 
-  kolommen.push(brutoInkomen(tekstVerdiener(undefined, personen, "-")));
-  kolommen.push(...JV_HUUR_KOLOMMEN);
-  return kolommen;
+export function vjHuurKolommen(personen: PersoonType[]): DataTableColumns<BeschikbaarInkomenResultaatType> {
+  return vjKolommen(personen, JV_HUUR_KOLOMMEN);
+}
+
+export function vjKoopKolommen(personen: PersoonType[]): DataTableColumns<BeschikbaarInkomenResultaatType> {
+  return vjKolommen(personen, JV_KOOP_KOLOMMEN);
 }
 
 export function bdKolommen(): DataTableColumns<BelastingDrukResultaatType> {
@@ -279,5 +300,6 @@ export default {
   mdHuurKolommen,
   mdKoopKolommen,
   vjHuurKolommen,
+  vjKoopKolommen,
   bdKolommen,
 };

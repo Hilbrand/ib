@@ -34,6 +34,7 @@ import {
   biKoopKolommen,
   bdKolommen,
   vjHuurKolommen,
+  vjKoopKolommen,
 } from "../ts/tabellen/tabel_kolommen";
 import algemeen from "../ts/berekeningen/algemeen";
 import { maakBestandsnaam } from "../ts/samenvatting";
@@ -59,7 +60,7 @@ const kolommen = computed<DataTableColumns>(() => {
     case TabType.BD:
       return bdKolommen();
     case TabType.VJ:
-      return huur ? vjHuurKolommen(props.gegevens.personen) : biKoopKolommen();
+      return huur ? vjHuurKolommen(props.gegevens.personen) : vjKoopKolommen(props.gegevens.personen);
   }
 });
 

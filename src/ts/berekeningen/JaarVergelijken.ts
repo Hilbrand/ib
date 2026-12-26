@@ -76,7 +76,9 @@ export class JaarVergelijken extends BerekenModel implements Presentatie {
       nettoZonderKinderbijslag
     );
 
-    return this.vergelijker.vergelijk(berekening2, berekening1) as MarginaleDrukResultaatType;
+    const vergelijking = this.vergelijker.vergelijk(berekening2, berekening1) as MarginaleDrukResultaatType;
+    vergelijking.brutoloon1 = berekening1.brutoloon;
+    return vergelijking;
   }
 
   verzamelGrafiekSeries(series: SerieType[], inkomen: number, nettoZonderKinderbijslag: boolean): BerekenResultaatType {
