@@ -104,12 +104,12 @@ export function maakSamenvatting(gegevens: InvoerGegevensType): string {
   }
 
   if (functies.isHuur(gegevens.wonen)) {
-    tekst += ", maandelijkse huur &euro; " + gegevens.wonen.huur;
+    tekst += ", maandelijkse huur € " + gegevens.wonen.huur;
   } else if (gegevens.wonen.woning_type == WoningType.KOOP) {
     tekst +=
-      ", jaarlijkse hypotheek rente &euro; " +
+      ", jaarlijkse hypotheek rente € " +
       gegevens.wonen.rente +
-      " voor een huis met WOZ-waarde: &euro; " +
+      " voor een huis met WOZ-waarde: € " +
       gegevens.wonen.woz;
   }
   return tekst;
