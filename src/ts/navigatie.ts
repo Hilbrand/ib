@@ -30,6 +30,7 @@ import {
   WoningType,
 } from "./types";
 import data from "@/js/belasting/belasting_data";
+import kot from "./belasting/kinderopvangtoeslag";
 
 /*
  * Helper JavaScript om navigatie van en naar JSON objecten om te zetten.
@@ -93,6 +94,7 @@ export function standaardPersoon(): PersoonType {
  * - [<persoon>, <bruto_inkomen|percentage>]
  * - [<persoon>, <franchise>, <pensioenPercentage>]
  * - [<persoon>, <bruto_inkomen|percentage>, <franchise>, <pensioenPercentage>]
+ * - [<kind>, <soort opvang>, <uren per maand>, <uurprijs>]
  */
 function persoonNavigatieNaarJson(p: any, index: number): PersoonType {
   const len = Array.isArray(p) ? lengte(p) : 1;
@@ -102,6 +104,9 @@ function persoonNavigatieNaarJson(p: any, index: number): PersoonType {
     return persoon;
   }
   persoon.leeftijd = Array.isArray(p) ? p[0] : p;
+  if (kot.soortenOpvang(persoon.leeftijd).length > 0) {
+    return kindNavigatieNaarJson(persoon, p);
+  }
   const vier = len == 4;
   if (len == 2 || vier) {
     if (isNaN(p[1])) {
@@ -120,6 +125,15 @@ function persoonNavigatieNaarJson(p: any, index: number): PersoonType {
     persoon.pensioenPremiePercentage = p[drie ? 2 : 3] || 0;
   }
   return persoon;
+}
+
+function kindNavigatieNaarJson(kind: PersoonType, p: any): PersoonType {
+  if (Array.isArray(p) && kot.soortenOpvang(kind.leeftijd).includes(p[1])) {
+    const positief = (v: any) => Math.max(0, +v || 0);
+
+    kind.kinderopvang = { soort: p[1], uren: positief(p[2]), uurprijs: positief(p[3]) };
+  }
+  return kind;
 }
 
 function personenNavigatieNaarJson(queryParams: any[]): PersoonType[] {
@@ -248,8 +262,13 @@ export function navigatieNaarJson(query: NavigatieType): InvoerGegevensType {
 // --------------------------------------------------
 
 // p=<leeftijd>;<leeftijd>[(,<bruto_inkomen>)|,P<percentage>)][,<franchise>,<premiePercentage>]
+// kind met opvang: <leeftijd>,<soort opvang>,<uren per maand>,<uurprijs>
 
 function persoonJsonNaarNavigatie(persoon: PersoonType) {
+  const opvang = kot.opvang(persoon);
+  if (opvang) {
+    return [persoon.leeftijd, opvang.soort, opvang.uren || 0, opvang.uurprijs || 0].join(",");
+  }
   const alsVoegToe = (n: number | undefined, p: string) => (!n || n === 0 ? "" : p + n);
   const inkomen =
     persoon.inkomen_type == InkomenType.PERCENTAGE

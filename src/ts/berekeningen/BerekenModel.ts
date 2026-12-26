@@ -125,4 +125,22 @@ export abstract class BerekenModel {
       }
     );
   }
+
+  /**
+   * Voegt kinderopvangtoeslag toe aan de grafiek, alleen als er kinderopvang is ingevuld.
+   */
+  verzamelGrafiekSeriesKinderopvang(
+    series: SerieType[],
+    resultaat: BerekenResultaatType,
+    id: number,
+    presentatie: Presentatie
+  ) {
+    if (resultaat.kot !== undefined) {
+      series.push({
+        id: id,
+        type: "kinderopvangtoeslag",
+        getal: presentatie.toon(resultaat.kot, resultaat),
+      });
+    }
+  }
 }

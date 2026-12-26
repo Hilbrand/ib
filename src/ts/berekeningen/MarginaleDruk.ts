@@ -114,6 +114,7 @@ export class MarginaleDruk extends BerekenModel implements Presentatie {
       type: "pensioen premie",
       getal: this.toon(resultaat.pensioenPremie, resultaat),
     });
+    this.verzamelGrafiekSeriesKinderopvang(series, resultaat, id, this);
     return resultaat;
   }
 }

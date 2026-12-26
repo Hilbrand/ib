@@ -56,6 +56,16 @@ https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/priv
 
 https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag
 
+## Kinderopvangtoeslag
+
+Per jaar een maximum uurprijs per soort opvang en een tabel met percentages voor het eerste en volgende kind.
+Per kind telt maximaal 230 uur per maand mee.
+Het eerste kind is het kind met de meeste opvanguren.
+De ouder en een eventuele partner moeten werken. In de berekening geldt een inkomen als werk.
+
+https://www.rijksoverheid.nl/onderwerpen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2027
+https://wetten.overheid.nl/BWBR0017321
+
 ## Huurtoeslag
 
 https://wetten.overheid.nl/BWBR0008659/2024-01-01
