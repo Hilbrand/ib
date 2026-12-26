@@ -103,6 +103,12 @@ test("Test toeslagenToetsInkomen", () => {
   expect(inkomen.toeslagenToetsInkomen(10000, [20000, 20000])).toEqual(50000);
 });
 
+test("Pensioenpremie is niet negatief als franchise hoger is dan loon", () => {
+  // Boven en onder het minimumloon
+  expect(inkomen.pensioenPremie("2027", 35_000, 40_000, 6)).toBe(0);
+  expect(inkomen.pensioenPremie("2027", 20_000, 40_000, 6)).toBe(0);
+});
+
 test("Test anderePersonenBelastbaarLoon", () => {
   const personen: PersoonType[] = [
     { leeftijd: LeeftijdType.V, pensioenFranchise: 15000, pensioenPremiePercentage: 10 },
