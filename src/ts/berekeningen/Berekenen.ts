@@ -80,22 +80,20 @@ export class Berekenen {
 
   berekenBeschikbaarInkomen(
     brutoloon: number,
-    anderenArbeidsinkomen: number[],
+    anderenBrutoloon: number[],
     nettoZonderKinderbijslag: boolean
   ): BeschikbaarInkomenResultaatType {
     const hoofdpersoon = this.personen[0];
     const aow = hoofdpersoon.leeftijd == LeeftijdType.AOW;
     // Pensioen Premie
-    const pensioenPremie =
-      hoofdpersoon.pensioenFranchise > 0
-        ? inkomen.pensioenPremie(
-            this.jaar,
-            brutoloon,
-            hoofdpersoon.pensioenFranchise,
-            hoofdpersoon.pensioenPremiePercentage
-          )
-        : 0;
+    const pensioenPremie = inkomen.pensioenPremie(
+      this.jaar,
+      brutoloon,
+      hoofdpersoon.pensioenFranchise || 0,
+      hoofdpersoon.pensioenPremiePercentage || 0
+    );
     const arbeidsinkomen = brutoloon - pensioenPremie;
+    const anderenArbeidsinkomen = inkomen.anderePersonenBelastbaarLoon(this.jaar, anderenBrutoloon, this.personen);
 
     // Hypotheek rente wordt afgetrokken van arbeidsinkomen: toetsingsinkomen zal dus lager worden dan arbeidsinkomen.
     const oudeHypotheekaftrekRegels = "2023" == this.jaar || "2024" == this.jaar;
@@ -193,7 +191,7 @@ export class Berekenen {
       arbeidsinkomen: arbeidsinkomen,
       toetsingsInkomen: toetsingsInkomen,
       pensioenPremie: pensioenPremie,
-      anderenArbeidsinkomen: anderenArbeidsinkomen.filter((_) => _ > 0),
+      anderenArbeidsinkomen: anderenBrutoloon.filter((_) => _ > 0),
       nettoloonBelasting: nettoBelasting,
       nettoArbeidsinkomen: nettoArbeidsinkomen,
       nettoInkomen: nettoInkomen,

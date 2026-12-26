@@ -22,6 +22,7 @@ import {
   InkomenType,
   InvoerGegevensType,
   LeeftijdType,
+  PersoonType,
   VisualisatieTypeType,
   WoningType,
 } from "../../../src/ts/types";
@@ -166,6 +167,43 @@ test("Bereken 2024 beschikbaar inkomen 80000 alleenstaande, koop", () => {
   };
 
   expect(berekening).toEqual(expected);
+});
+
+test("Zonder franchise wordt pensioenpremie over het hele brutoloon berekend", () => {
+  const gegevens = alleenstaandeKoop("bi");
+  gegevens.personen[0].pensioenPremiePercentage = 6;
+  gegevens.personen.push({
+    leeftijd: LeeftijdType.V,
+    inkomen_type: InkomenType.BRUTO,
+    bruto_inkomen: 30_000,
+    pensioenFranchise: 0,
+    pensioenPremiePercentage: 5,
+  });
+  const zonderFranchise = bereken(20_000, gegevens, VisualisatieTypeType.T);
+  expect(zonderFranchise.pensioenPremie).toBe(1_200);
+  expect(zonderFranchise.arbeidsinkomen).toBe(18_800);
+
+  gegevens.personen[1] = { leeftijd: LeeftijdType.V, inkomen_type: InkomenType.BRUTO, bruto_inkomen: 28_500 };
+  expect({ ...zonderFranchise, anderenArbeidsinkomen: [28_500] }).toEqual(
+    bereken(20_000, gegevens, VisualisatieTypeType.T)
+  );
+});
+
+test("Pensioenpremie van partner verlaagt inkomen voor toeslagen", () => {
+  const metPartner = (partner: PersoonType) => {
+    const gegevens = alleenstaande2KinderenHuur("bi");
+    gegevens.personen.push({ leeftijd: LeeftijdType.V, inkomen_type: InkomenType.BRUTO, ...partner } as PersoonType);
+    return bereken(27_500, gegevens, VisualisatieTypeType.T);
+  };
+  const pensioen = { pensioenFranchise: 17_000, pensioenPremiePercentage: 10 };
+  const bruto = metPartner({ bruto_inkomen: 30_000 } as PersoonType);
+  const metPensioen = metPartner({ bruto_inkomen: 30_000, ...pensioen } as PersoonType);
+  // Premie is (30.000 - 17.000) * 10%
+  const verlaagd = metPartner({ bruto_inkomen: 28_700 } as PersoonType);
+
+  expect(metPensioen).toEqual({ ...verlaagd, anderenArbeidsinkomen: [30_000] });
+  expect(metPensioen.kgb).toBeGreaterThan(bruto.kgb);
+  expect(metPensioen.pensioenPremie).toBe(bruto.pensioenPremie);
 });
 
 test("Bereken 2024 beschikbaar inkomen 10000 minstverdiener, huur", () => {

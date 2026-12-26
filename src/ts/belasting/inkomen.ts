@@ -26,13 +26,14 @@
  * IB AOW: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/overzicht_tarieven_en_schijven/u-hebt-voor-2023-aow-leeftijd
  */
 
-import { isVolwassene } from "../functies";
+import { isVolwassene, negatiefIsNul } from "../functies";
 import { InkomenType, PersoonType } from "../types";
 import data from "../../js/belasting/belasting_data";
 
 // Berekening van pensioen premie. Als brutoloon < minimum loon, dan percentage minimum loon gebruiken.
 // Dat is, ((minimum loon - franchise) / minimum loon) * premie factor
 // Als boven minimum loon dan (bruto inkomen-franchise) * premie factor
+// Als de franchise hoger is dan het loon is er geen premie.
 function pensioenPremie(jaar: string, brutoloon: number, franchise: number, premiePercentage: number): number {
   const wml = data.WML[jaar];
   let premie;
@@ -41,7 +42,7 @@ function pensioenPremie(jaar: string, brutoloon: number, franchise: number, prem
   } else {
     premie = (brutoloon - franchise) * premiePercentage * 0.01;
   }
-  return Math.round(premie);
+  return negatiefIsNul(Math.round(premie));
 }
 
 function algemeneHeffingsKorting(jaar: string, toetsingsinkomen: number, aow: boolean): number {
@@ -112,6 +113,21 @@ function anderePersonenToetsInkomen(arbeidsinkomen: number, personen: PersoonTyp
     : [];
 }
 
+/**
+ * Trekt van het brutoloon van de andere volwassenen hun pensioenpremie af.
+ *
+ * @param brutolonen brutoloon per volwassene, zoals berekend door anderePersonenToetsInkomen
+ */
+function anderePersonenBelastbaarLoon(jaar: string, brutolonen: number[], personen: PersoonType[]): number[] {
+  const anderen = personen.slice(1).filter(isVolwassene);
+
+  return brutolonen.map((brutoloon, index) => {
+    const { pensioenFranchise, pensioenPremiePercentage } = anderen[index];
+
+    return brutoloon - pensioenPremie(jaar, brutoloon, pensioenFranchise || 0, pensioenPremiePercentage || 0);
+  });
+}
+
 function isMeestVerdiener(arbeidsinkomen: number, andereInkomens: number[]): boolean {
   return andereInkomens.length != 0 && arbeidsinkomen > andereInkomens.reduce((min, _) => Math.max(min, _), 0);
 }
@@ -141,6 +157,7 @@ export default {
   algemeneHeffingsKorting,
   anderePersoonToetsInkomen,
   anderePersonenToetsInkomen,
+  anderePersonenBelastbaarLoon,
   arbeidskorting,
   hypotheekrenteaftrekVanaf2025,
   inkomstenBelasting,

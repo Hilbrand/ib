@@ -51,8 +51,9 @@
                   <template #suffix>%</template>
                 </n-input-number>
               </div>
-              <div v-if="inkomenEersteVolwassene(index)">
+              <div v-if="volwassene(index)">
                 <label :for="index + 'franchise'">Pensioen Franchise</label>
+                <PensioenUitleg />
                 <n-input-number
                   placeholder="Pensioen Franchise"
                   :input-props="{ id: index + 'franchise' }"
@@ -102,6 +103,7 @@
 
 <script>
 import belasting_data from "@/js/belasting/belasting_data";
+import PensioenUitleg from "./PensioenUitleg.vue";
 
 const MAX_PERSONEN = 8;
 
@@ -115,6 +117,9 @@ for (const [k, v] of Object.entries(belasting_data.LEEFTIJDEN)) {
 }
 
 export default {
+  components: {
+    PensioenUitleg,
+  },
   setup() {
     return {
       personOptions,
@@ -171,9 +176,6 @@ export default {
       let leeftijd = this.personenGegevens[index]["leeftijd"];
 
       return leeftijd == "V" || leeftijd == "AOW";
-    },
-    inkomenEersteVolwassene(index) {
-      return index === 0 && this.volwassene(index);
     },
     inkomenNietEersteVolwassene(index) {
       return index !== 0 && this.volwassene(index);

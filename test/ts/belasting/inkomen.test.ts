@@ -17,6 +17,7 @@
 
 import { expect, test } from "vitest";
 import inkomen from "../../../src/ts/belasting/inkomen";
+import { LeeftijdType, PersoonType } from "../../../src/ts/types";
 
 const JAAR: string = "2023";
 
@@ -100,6 +101,26 @@ test("Netto 10.000", () => {
 
 test("Test toeslagenToetsInkomen", () => {
   expect(inkomen.toeslagenToetsInkomen(10000, [20000, 20000])).toEqual(50000);
+});
+
+test("Pensioenpremie is niet negatief als franchise hoger is dan loon", () => {
+  // Boven en onder het minimumloon
+  expect(inkomen.pensioenPremie("2027", 35_000, 40_000, 6)).toBe(0);
+  expect(inkomen.pensioenPremie("2027", 20_000, 40_000, 6)).toBe(0);
+});
+
+test("Test anderePersonenBelastbaarLoon", () => {
+  const personen: PersoonType[] = [
+    { leeftijd: LeeftijdType.V, pensioenFranchise: 15000, pensioenPremiePercentage: 10 },
+    { leeftijd: LeeftijdType.K611 },
+    { leeftijd: LeeftijdType.V, pensioenFranchise: 17000, pensioenPremiePercentage: 6 },
+    { leeftijd: LeeftijdType.V },
+    { leeftijd: LeeftijdType.V, pensioenFranchise: 17000 },
+  ];
+
+  expect(inkomen.anderePersonenBelastbaarLoon("2027", [40000, 30000, 20000], personen)).toEqual([38620, 30000, 20000]);
+  // Onder het minimumloon wordt de franchise naar rato toegepast
+  expect(inkomen.anderePersonenBelastbaarLoon("2027", [30000, 0, 0], personen)).toEqual([29204, 0, 0]);
 });
 
 // test percentage hypotheekrenteaftrek

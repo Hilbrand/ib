@@ -208,3 +208,31 @@ test("oude navigatie 9 naar json ", () => {
 test("json naar navigatie", () => {
   expect(jsonNaarNavigatie(jsonHuur)).toEqual(queryHuur);
 });
+
+test.each(["AOW", "AOW,W,0", "AOW,W,undefined"])("AOW zonder pensioengegevens heeft geen franchise: %s", (p) => {
+  expect(navigatieNaarJson({ p }).personen[0]).toMatchObject({
+    leeftijd: "AOW",
+    pensioenFranchise: 0,
+    pensioenPremiePercentage: 0,
+  });
+});
+
+test("Premie percentage zonder franchise blijft behouden", () => {
+  const personen = navigatieNaarJson({ p: "V;V,30000;V,P50;V" }).personen;
+  personen.forEach((p) => (p.pensioenPremiePercentage = 6));
+  const query = jsonNaarNavigatie({ ...navigatieNaarJson({}), personen });
+
+  expect(query.p).toBe("V,0,6;V,30000,0,6;V,P50,0,6;V,0,6");
+  navigatieNaarJson(query).personen.forEach((p, index) => {
+    expect(p).toMatchObject({ pensioenFranchise: 0, pensioenPremiePercentage: 6 });
+    expect(p.bruto_inkomen).toBe(personen[index].bruto_inkomen);
+    expect(p.percentage).toBe(personen[index].percentage);
+  });
+});
+
+test("Franchise zonder premie percentage geeft geldige navigatie", () => {
+  const json = navigatieNaarJson({ p: "V;V,30000" });
+  json.personen[1].pensioenFranchise = 17000;
+
+  expect(jsonNaarNavigatie(json).p).toBe("V;V,30000,17000,0");
+});
