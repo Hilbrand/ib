@@ -62,6 +62,12 @@ export class BeschikbaarInkomenLegenda extends Legenda {
         bedrag: this.geld(b.pensioenPremie),
       },
       { naam: "inkomstenbelasting box 1", bedrag: this.geld(b.ibBox1) },
+      ...(b.kot === undefined
+        ? []
+        : [
+            { naam: "kosten kinderopvang", bedrag: this.geld(b.opvangkosten) },
+            { naam: "kinderopvangtoeslag", bedrag: this.geld(b.kot) },
+          ]),
     ];
     return ld;
   }

@@ -2,6 +2,7 @@
   <div class="grid">
     <div id="infoBar">
       <HuishoudenComponent :personen="gegevens.personen" />
+      <KinderopvangComponent :jaar="gegevens.visualisatie.jaar" :personen="gegevens.personen" />
       <WonenComponent :jaar="gegevens.visualisatie.jaar" :wonen="gegevens.wonen" />
       <VisualisatieInstellingComponent :instellingen="gegevens.visualisatie" />
     </div>
@@ -143,6 +144,7 @@ nav > .active {
 import { ref, nextTick } from "vue";
 import IntroPagina from "./IntroPagina.vue";
 import HuishoudenComponent from "./HuishoudenComponent.vue";
+import KinderopvangComponent from "./KinderopvangComponent.vue";
 import WonenComponent from "./WonenComponent.vue";
 import VisualisatieInstellingComponent from "./VisualisatieInstellingComponent.vue";
 import TabelComponent from "./TabelComponent.vue";
@@ -155,6 +157,7 @@ import { maakSamenvatting } from "@/ts/samenvatting";
 export default {
   components: {
     HuishoudenComponent,
+    KinderopvangComponent,
     WonenComponent,
     VisualisatieInstellingComponent,
     IntroPagina,

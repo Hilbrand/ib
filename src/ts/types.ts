@@ -43,6 +43,27 @@ export enum InkomenType {
   PERCENTAGE = "percentage",
 }
 
+/**
+ * Soort kinderopvang.
+ */
+export enum KinderopvangSoortType {
+  D = "D", // Dagopvang
+  B = "B", // Buitenschoolse opvang
+  G = "G", // Gastouderopvang
+}
+
+export type KinderopvangType = {
+  soort: KinderopvangSoortType;
+  /**
+   * Aantal uren opvang per maand.
+   */
+  uren: number;
+  /**
+   * Prijs per uur die de opvang rekent.
+   */
+  uurprijs: number;
+};
+
 export type PersoonType = {
   leeftijd: LeeftijdType;
   inkomen_type?: InkomenType;
@@ -50,6 +71,7 @@ export type PersoonType = {
   percentage?: number;
   pensioenPremiePercentage?: number;
   pensioenFranchise?: number;
+  kinderopvang?: KinderopvangType; // alleen bij kinderen jonger dan 12
 };
 
 export enum WoningType {
@@ -169,6 +191,8 @@ export type BerekenResultaatType = {
   wonen: number;
   hraMax?: number;
   zt: number;
+  kot?: number; // kinderopvangtoeslag, undefined als er geen kinderopvang is
+  opvangkosten?: number; // kosten kinderopvang per jaar
 };
 
 export type BeschikbaarInkomenResultaatType = {} & BerekenResultaatType;

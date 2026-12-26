@@ -135,6 +135,18 @@ const HT_KOLOM: TableBaseColumn = {
   align: "right",
 };
 
+const OPVANGKOSTEN_KOLOM: TableBaseColumn = {
+  title: "Opvangkosten",
+  key: "opvangkosten",
+  align: "right",
+};
+
+const KOT_KOLOM: TableBaseColumn = {
+  title: "KOT",
+  key: "kot",
+  align: "right",
+};
+
 const MD_KOLOM: TableBaseColumn = {
   title: "Marginale Druk",
   key: "marginaleDruk",
@@ -273,6 +285,15 @@ export function bdKolommen(): DataTableColumns<BelastingDrukResultaatType> {
   return BD_KOLOMMEN;
 }
 
+/**
+ * Voegt kinderopvangtoeslag toe voor de kolom netto inkomen, met de opvangkosten als die in de tabel voorkomen.
+ */
+export function metKinderopvangKolommen(kolommen: DataTableColumns<any>, metKosten: boolean): DataTableColumns<any> {
+  const extra = metKosten ? [OPVANGKOSTEN_KOLOM, KOT_KOLOM] : [KOT_KOLOM];
+
+  return kolommen.flatMap((kolom) => (kolom === NI_KOLOM ? [...extra, kolom] : [kolom]));
+}
+
 export default {
   biHuurKolommen,
   biKoopKolommen,
@@ -280,4 +301,5 @@ export default {
   mdKoopKolommen,
   vjHuurKolommen,
   bdKolommen,
+  metKinderopvangKolommen,
 };

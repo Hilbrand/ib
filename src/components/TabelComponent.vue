@@ -34,7 +34,9 @@ import {
   biKoopKolommen,
   bdKolommen,
   vjHuurKolommen,
+  metKinderopvangKolommen,
 } from "../ts/tabellen/tabel_kolommen";
+import kot from "../ts/belasting/kinderopvangtoeslag";
 import algemeen from "../ts/berekeningen/algemeen";
 import { maakBestandsnaam } from "../ts/samenvatting";
 
@@ -49,7 +51,14 @@ const data = ref();
 const downloadCsv = () =>
   tableRef.value?.downloadCsv({ keepOriginalData: true, fileName: maakBestandsnaam(props.gegevens) });
 
-const kolommen = computed<DataTableColumns>(() => {
+const kolommen = computed<DataTableColumns>(() =>
+  kot.heeftKinderopvang(props.gegevens.personen)
+    ? // Bij een vergelijking zijn de opvangkosten gelijk, dan heeft die kolom geen zin.
+      metKinderopvangKolommen(basisKolommen(), props.gegevens.tab === TabType.BI)
+    : basisKolommen()
+);
+
+function basisKolommen(): DataTableColumns {
   const huur = props.gegevens.wonen.woning_type === WoningType.HUUR;
   switch (props.gegevens.tab) {
     case TabType.BI:
@@ -61,7 +70,7 @@ const kolommen = computed<DataTableColumns>(() => {
     case TabType.VJ:
       return huur ? vjHuurKolommen(props.gegevens.personen) : biKoopKolommen();
   }
-});
+}
 
 let timer: NodeJS.Timeout | null = null;
 

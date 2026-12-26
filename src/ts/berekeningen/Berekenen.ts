@@ -20,6 +20,7 @@ import inkomen from "../belasting/inkomen";
 import ht from "../belasting/huurtoeslag";
 import iack from "../belasting/inkomensafhankelijkecombinatiekorting";
 import kbs from "../belasting/kinderbijslag";
+import kot from "../belasting/kinderopvangtoeslag";
 import kgb from "../belasting/kindgebonden_budget";
 import hra from "../belasting/hypotheekrente_aftrek.js";
 import zt from "../belasting/zorgtoeslag";
@@ -171,6 +172,14 @@ export class Berekenen {
         )
       : hraMax;
 
+    const heeftKinderopvang = kot.heeftKinderopvang(this.personen);
+    const opvangkosten = heeftKinderopvang ? kot.opvangkosten(this.personen) : undefined;
+    // Inkomen geldt als werk. De eerste andere volwassene is de partner, die moet ook werken.
+    const oudersWerken = brutoloon > 0 && (!this.algemeneGegevens.toeslagenpartner || anderenArbeidsinkomen[0] > 0);
+    const kinderopvangtoeslag = heeftKinderopvang
+      ? kot.kinderopvangtoeslag(this.jaar, toeslagenToetsInkomen, this.personen, oudersWerken)
+      : undefined;
+
     // Arbeidsloon - ibBox1 + kortingen + hypotheekrenteaftrek
     let nettoloon = arbeidsinkomen - nettoBelasting;
 
@@ -186,7 +195,9 @@ export class Berekenen {
       (nettoZonderKinderbijslag ? 0 : this.algemeneGegevens.kinderbijslag) +
       kindgebondenBudget +
       zorgtoeslag +
-      huurtoeslag;
+      huurtoeslag +
+      (kinderopvangtoeslag || 0) -
+      (opvangkosten || 0);
 
     return {
       brutoloon: brutoloon,
@@ -212,6 +223,8 @@ export class Berekenen {
       hraMax: hraMax,
       kb: this.algemeneGegevens.kinderbijslag,
       kgb: kindgebondenBudget,
+      kot: kinderopvangtoeslag,
+      opvangkosten: opvangkosten,
     } as BerekenResultaatType;
   }
 }

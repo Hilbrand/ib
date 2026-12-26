@@ -17,6 +17,7 @@
 
 import { InkomenType, InvoerGegevensType, LeeftijdTekstType, LeeftijdType, PersoonType, WoningType } from "./types";
 import functies, { heeftInkomen } from "./functies";
+import kot from "./belasting/kinderopvangtoeslag";
 
 const TEKST_GETALLEN = {
   1: "een",
@@ -103,6 +104,10 @@ export function maakSamenvatting(gegevens: InvoerGegevensType): string {
         .join(" en ");
   }
 
+  const aantalOpvang = gegevens.personen.filter(kot.opvang).length;
+  if (aantalOpvang > 0) {
+    tekst += ", kinderopvang voor " + tekstGetal(aantalOpvang) + " " + tekstKindTekst(aantalOpvang);
+  }
   if (functies.isHuur(gegevens.wonen)) {
     tekst += ", maandelijkse huur &euro; " + gegevens.wonen.huur;
   } else if (gegevens.wonen.woning_type == WoningType.KOOP) {

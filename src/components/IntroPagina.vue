@@ -30,5 +30,10 @@
         wordt uitgekeerd. Dit is dus niet direct te koppelen aan de effectief te betalen belasting.
       </dd>
     </dl>
+    <p>
+      Bij kinderen tot 12 jaar kan kinderopvang worden ingevuld. De kosten van de opvang gaan van het beschikbaar inkomen
+      af en de kinderopvangtoeslag wordt erbij opgeteld. Er is alleen recht op kinderopvangtoeslag als beide ouders
+      werken. Daarom moet ook voor de partner een inkomen zijn ingevuld.
+    </p>
   </n-space>
 </template>
