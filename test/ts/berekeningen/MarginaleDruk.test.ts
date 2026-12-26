@@ -15,15 +15,17 @@
  * along with this program.  If not, see http://www.gnu.org/licenses/.
  */
 
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { MarginaleDruk } from "../../../src/ts/berekeningen/MarginaleDruk.js";
 import {
   InvoerGegevensType,
   MarginaleDrukResultaatType,
   SalarisVerhogingType,
+  SerieType,
   VisualisatieTypeType,
   WoningType,
 } from "../../../src/ts/types.js";
+import { navigatieNaarJson } from "../../../src/ts/navigatie";
 import {
   alleenstaande2KinderenHuur,
   alleenstaandeKoop,
@@ -264,4 +266,33 @@ test("Bereken 2024 marginale druk 80000 alleenstaande, koop", () => {
     zt: 0,
   };
   expect(berekening).toEqual(expected);
+});
+
+describe("Lagen van de grafiek tellen op tot de marginale druk", () => {
+  const grafiek = (p: string, inkomen: number, w = "huur;772") => {
+    const berekenen = new MarginaleDruk(
+      navigatieNaarJson({ tab: "md", p, w, v: "g;2027;2026;jaar;f;10000,100000;100;a;1000;0" })
+    );
+    const series: SerieType[] = [];
+    const resultaat = berekenen.verzamelGrafiekSeries(series, inkomen, false) as MarginaleDrukResultaatType;
+    return { resultaat, som: series.reduce((som, s) => som + s.getal, 0), series };
+  };
+
+  test("Verlies van combinatiekorting wordt verrekend met hogere andere kortingen", () => {
+    const { resultaat, som, series } = grafiek("V;V,20000;K05", 19_700);
+
+    expect(som).toBeCloseTo(resultaat.marginaleDruk, 1);
+    // De toeslagen veranderen niet door de verrekening.
+    expect(series.find((s) => s.type === "huurtoeslag")?.getal).toBe(22);
+    expect(series.every((s) => s.getal >= 0)).toBe(true);
+  });
+
+  test.each(["V", "AOW", "V;K05", "V;V,20000;K05", "V;V,P100;K05"])("Alle inkomens: %s", (p) => {
+    for (const w of ["huur;772", "koop;400000;12000"]) {
+      for (let inkomen = 10_000; inkomen <= 100_000; inkomen += 500) {
+        const { resultaat, som } = grafiek(p, inkomen, w);
+        expect(Math.abs(som - resultaat.marginaleDruk)).toBeLessThan(1);
+      }
+    }
+  });
 });
