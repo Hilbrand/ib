@@ -105,6 +105,12 @@ const IACK_KOLOM: TableBaseColumn = {
   align: "right",
 };
 
+const IACK_PARTNER_KOLOM: TableBaseColumn = {
+  title: "IACK partner",
+  key: "iackPartner",
+  align: "right",
+};
+
 const NVZK_KOLOM: TableBaseColumn = {
   title: "NVZK",
   key: "nvzk",
@@ -227,6 +233,20 @@ const JV_HUUR_KOLOMMEN: DataTableColumns<BeschikbaarInkomenResultaatType> = [
   NI_KOLOM,
 ];
 
+const JV_KOOP_KOLOMMEN: DataTableColumns<BeschikbaarInkomenResultaatType> = [
+  PP_KOLOM,
+  IBBOX1_KOLOM,
+  HRA_KOLOM,
+  AHK_KOLOM,
+  AK_KOLOM,
+  IACK_KOLOM,
+  NVZK_KOLOM,
+  NL_KOLOM,
+  ZT_KOLOM,
+  KGB_KOLOM,
+  NI_KOLOM,
+];
+
 const BD_KOLOMMEN: DataTableColumns<BelastingDrukResultaatType> = [AI_KOLOM, IBBOX1_KOLOM, BD_KOLOM];
 
 function anderenInkomen(persoon: PersoonType, index: number, personen: PersoonType[]): TableBaseColumn {
@@ -261,16 +281,30 @@ export function mdKoopKolommen(personen: PersoonType[]): DataTableColumns<Margin
   return mdKolommen(personen, MD_KOOP_KOLOMMEN);
 }
 
-export function vjHuurKolommen(personen: PersoonType[]): DataTableColumns<BeschikbaarInkomenResultaatType> {
-  const kolommen = [];
+function vjKolommen(
+  personen: PersoonType[],
+  overige: DataTableColumns<BeschikbaarInkomenResultaatType>
+): DataTableColumns<BeschikbaarInkomenResultaatType> {
+  return [brutoInkomen(tekstVerdiener(undefined, personen, "-")), ...overige];
+}
 
-  kolommen.push(brutoInkomen(tekstVerdiener(undefined, personen, "-")));
-  kolommen.push(...JV_HUUR_KOLOMMEN);
-  return kolommen;
+export function vjHuurKolommen(personen: PersoonType[]): DataTableColumns<BeschikbaarInkomenResultaatType> {
+  return vjKolommen(personen, JV_HUUR_KOLOMMEN);
+}
+
+export function vjKoopKolommen(personen: PersoonType[]): DataTableColumns<BeschikbaarInkomenResultaatType> {
+  return vjKolommen(personen, JV_KOOP_KOLOMMEN);
 }
 
 export function bdKolommen(): DataTableColumns<BelastingDrukResultaatType> {
   return BD_KOLOMMEN;
+}
+
+/**
+ * Voegt de kolom met het voordeel van de partner door de IACK toe voor de kolom netto inkomen.
+ */
+export function metIackPartnerKolom(kolommen: DataTableColumns<any>): DataTableColumns<any> {
+  return kolommen.flatMap((kolom) => (kolom === NI_KOLOM ? [IACK_PARTNER_KOLOM, kolom] : [kolom]));
 }
 
 export default {
@@ -279,5 +313,7 @@ export default {
   mdHuurKolommen,
   mdKoopKolommen,
   vjHuurKolommen,
+  vjKoopKolommen,
   bdKolommen,
+  metIackPartnerKolom,
 };

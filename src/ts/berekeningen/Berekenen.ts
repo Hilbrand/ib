@@ -64,6 +64,7 @@ export class Berekenen {
       toeslagenpartner: toeslagenpartner,
       aow: aow,
       kinderbijslag: kbs.kinderbijslag(this.jaar, personen),
+      kindJongerDan12: functies.heeftKindJongerDan12(personen),
       maxKindgebondenBudget: kgb.maxKindgebondenBudget(this.jaar, personen, toeslagenpartner),
       huren: huren,
       eigenwoningforfait: huren ? 0 : hra.eigenwoningforfait(this.jaar, wonen.woz),
@@ -109,13 +110,12 @@ export class Berekenen {
     // Belasting die betaald zou zijn alleen over arbeid
     const ibBox1Arbeid = inkomen.inkomstenBelasting(this.jaar, arbeidsinkomen, aow);
     // Berekende belasting als hypotheek rente van inkomen is afgetrokken.
+    // Is de aftrek negatief, dan is er een bijtelling waarover belasting betaald moet worden.
     const ibBox1 = functies.negatiefIsNul(
-      oudeHypotheekaftrekRegels
+      oudeHypotheekaftrekRegels || this.algemeneGegevens.hypotheekRenteAftrek < 0
         ? inkomen.inkomstenBelasting(this.jaar, toetsingsInkomen, aow)
         : ibBox1Arbeid - hypotheekaftrekVanaf2025
     );
-    // Belasting die betaald moet worden over arbeid of met eventuele hypotheek verrekening.
-    const ibBox1Effectief = Math.min(ibBox1, ibBox1Arbeid);
 
     // Potentieel aftrekbare hypotheekrente is verschil tussen arbeidsinkomen belasting
     // en belasting van inkomen met hypotheekrente verrekend in het inkomen.
@@ -124,20 +124,30 @@ export class Berekenen {
     // Arbeidskorting gaat over alleen arbeidsinkomen
     // Maar kan niet hoger zijn dan maximum te betalen belasting.
     let arbeidskortingMax = inkomen.arbeidskorting(this.jaar, arbeidsinkomen, aow);
-    let arbeidskorting = functies.negatiefIsNul(Math.min(ibBox1Effectief, arbeidskortingMax));
-    let maxBelastingNaAK = functies.negatiefIsNul(ibBox1Effectief - arbeidskorting);
+    let arbeidskorting = functies.negatiefIsNul(Math.min(ibBox1, arbeidskortingMax));
+    let maxBelastingNaAK = functies.negatiefIsNul(ibBox1 - arbeidskorting);
 
-    // Inkomensafhankelijke combinatie korting
-    let inACKMax =
-      this.algemeneGegevens.kinderbijslag > 0
-        ? iack.inkomensafhankelijkeCombinatiekorting(
+    // Inkomensafhankelijke combinatie korting, alleen als er een kind jonger dan 12 jaar is.
+    let inACKMax = this.algemeneGegevens.kindJongerDan12
+      ? iack.inkomensafhankelijkeCombinatiekorting(
+          this.jaar,
+          arbeidsinkomen,
+          anderenArbeidsinkomen,
+          this.algemeneGegevens.aow
+        )
+      : 0;
+    let inACK = Math.min(maxBelastingNaAK, inACKMax);
+    // Verdient de eerste persoon het meest, dan krijgt de partner (de eerste andere volwassene) de korting.
+    const partner = functies.partnerMetInkomen(this.personen);
+    const inACKPartner =
+      this.algemeneGegevens.kindJongerDan12 && partner
+        ? iack.voordeelPartner(
             this.jaar,
             arbeidsinkomen,
-            anderenArbeidsinkomen,
-            this.algemeneGegevens.aow
+            anderenArbeidsinkomen[0],
+            partner.leeftijd == LeeftijdType.AOW
           )
-        : 0;
-    let inACK = Math.min(maxBelastingNaAK, inACKMax);
+        : undefined;
     let maxBelastingNaIACK = functies.negatiefIsNul(maxBelastingNaAK - inACK);
 
     // Algemene heffingskorting gaat over arbeidsinkomen + woning inkomen.
@@ -186,7 +196,8 @@ export class Berekenen {
       (nettoZonderKinderbijslag ? 0 : this.algemeneGegevens.kinderbijslag) +
       kindgebondenBudget +
       zorgtoeslag +
-      huurtoeslag;
+      huurtoeslag +
+      (inACKPartner || 0);
 
     return {
       brutoloon: brutoloon,
@@ -198,11 +209,13 @@ export class Berekenen {
       nettoArbeidsinkomen: nettoArbeidsinkomen,
       nettoInkomen: nettoInkomen,
       nettoloon: nettoloon,
-      ibBox1: ibBox1Arbeid,
+      // Belasting voor aftrek van hypotheekrente, inclusief belasting over een eventuele bijtelling.
+      ibBox1: Math.max(ibBox1Arbeid, ibBox1),
       ak: arbeidskorting,
       akMax: arbeidskortingMax,
       iack: inACK,
       iackMax: inACKMax,
+      iackPartner: inACKPartner,
       ahk: algemeneHeffingsKorting,
       ahkMax: algemeneHeffingsKortingMax,
       nvzk: nvzk,

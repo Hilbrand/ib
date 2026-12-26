@@ -22,6 +22,8 @@
  */
 
 import data from "../../js/belasting/belasting_data";
+import inkomen from "./inkomen";
+import { negatiefIsNul } from "../functies";
 
 /**
  * Bepaalt laagste inkomen van alle personen, behalve de eerste.
@@ -56,7 +58,27 @@ function inkomensafhankelijkeCombinatiekorting(
     : Math.min(t.MaxInkAfKrt, Math.round((toetsinkomen - (t.MinAInk - 1)) * t.InkKorting));
 }
 
+/**
+ * Belasting die de partner minder betaalt door de inkomensafhankelijke combinatiekorting.
+ * De partner krijgt de korting als die het laagste arbeidsinkomen heeft. Is het inkomen gelijk, dan krijgt de eerste
+ * persoon de korting. Het voordeel is nooit hoger dan de belasting die de partner na de andere kortingen nog betaalt.
+ */
+function voordeelPartner(jaar: string, arbeidsinkomen: number, partnerInkomen: number, partnerAow: boolean): number {
+  if (partnerInkomen >= arbeidsinkomen) {
+    return 0;
+  }
+  const korting = inkomensafhankelijkeCombinatiekorting(jaar, partnerInkomen, [arbeidsinkomen], partnerAow);
+  const belasting = negatiefIsNul(
+    inkomen.inkomstenBelasting(jaar, partnerInkomen, partnerAow) -
+      inkomen.arbeidskorting(jaar, partnerInkomen, partnerAow) -
+      inkomen.algemeneHeffingsKorting(jaar, partnerInkomen, partnerAow)
+  );
+
+  return Math.min(korting, belasting);
+}
+
 export default {
   bepaalLaagsteArbeidsInkomenAnderen,
   inkomensafhankelijkeCombinatiekorting,
+  voordeelPartner,
 };

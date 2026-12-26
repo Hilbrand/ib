@@ -58,7 +58,7 @@ export class Belastingdruk extends BerekenModel {
     return {
       arbeidsinkomen: arbeidsinkomen,
       ibBox1: beschikbaarInkomen.ibBox1,
-      belastingdrukPercentage: 100 * (beschikbaarInkomen.nettoloonBelasting / arbeidsinkomen),
+      belastingdrukPercentage: arbeidsinkomen > 0 ? 100 * (beschikbaarInkomen.nettoloonBelasting / arbeidsinkomen) : 0,
     } as BelastingDrukResultaatType;
   }
 

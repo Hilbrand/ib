@@ -9,6 +9,9 @@
  */
 import * as d3 from "d3";
 
+// Tableau10 heeft 10 kleuren. Met meer lagen zouden kleuren dubbel voorkomen, daarom zijn er extra toegevoegd.
+const KLEUREN = [...d3.schemeTableau10, "#1b2a49", "#b5006e", "#b6e36a"];
+
 function StackedAreaChart(
   id,
   data,
@@ -36,7 +39,7 @@ function StackedAreaChart(
     xFormat, // a format specifier string for the x-axis
     yFormat, // a format specifier for the y-axis
     yLabel, // a label for the y-axis
-    colors = d3.schemeTableau10, // array of colors for z
+    colors = KLEUREN, // array of colors for z
   } = {}
 ) {
   // Compute values.

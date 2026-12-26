@@ -43,6 +43,9 @@ export class VergelijkBerekening {
     const Δiack = this.delta(berekening1.iack, berekening2.iack);
     const ΔiackMax = this.delta(berekening1.iackMax, berekening2.iackMax);
 
+    const ΔiackPartner =
+      berekening1.iackPartner === undefined ? undefined : this.delta(berekening1.iackPartner, berekening2.iackPartner);
+
     const Δahk = this.delta(berekening1.ahk, berekening2.ahk);
     const ΔahkMax = this.delta(berekening1.ahkMax, berekening2.ahkMax);
     const Δnvzk = this.delta(berekening2.nvzk, berekening1.nvzk);
@@ -56,7 +59,7 @@ export class VergelijkBerekening {
     const ΔnettoInkomen = this.delta(berekening1.nettoInkomen, berekening2.nettoInkomen);
     const Δhuurtoeslag = this.gegevens.wonen.woning_type === WoningType.HUUR ? Δwonen : 0;
 
-    const ΔnettoArbeidsinkomen = Δnettoloon + (Δzt + Δhuurtoeslag + Δkb + Δkgb);
+    const ΔnettoArbeidsinkomen = Δnettoloon + (Δzt + Δhuurtoeslag + Δkb + Δkgb + (ΔiackPartner || 0));
 
     const ΔnettoloonBelasting = this.delta(berekening1.nettoloonBelasting, berekening2.nettoloonBelasting);
     // Als toonNegatieveGetallen dan trek positieve kortingen van loonbelasting af omdat inverse geen positieve
@@ -87,6 +90,7 @@ export class VergelijkBerekening {
       akMax: ΔakMax,
       iack: Δiack,
       iackMax: ΔiackMax,
+      iackPartner: ΔiackPartner,
       // effectieve ahk
       ahk: Δahk - functies.positiefIsNul(Δnvzk),
       ahkMax: ΔahkMax,

@@ -16,7 +16,7 @@
       <div class="content">
         <IntroPagina v-if="gegevens.tab == 'intro'" />
         <div v-if="gegevens.tab == 'bi'">
-          <n-h4 v-html="samenvattingTekst"></n-h4>
+          <n-h4>{{ samenvattingTekst }}</n-h4>
           <n-divider />
           <TabelComponent v-if="gegevens.visualisatie.type == 't'" :gegevens="gegevens" />
           <div v-else>
@@ -25,7 +25,7 @@
           </div>
         </div>
         <div v-if="gegevens.tab == 'md'">
-          <n-h4 v-html="samenvattingTekst"></n-h4>
+          <n-h4>{{ samenvattingTekst }}</n-h4>
           <n-divider />
           <n-space vertical>
             <n-space :wrap="false"
@@ -63,7 +63,7 @@
           </n-space>
         </div>
         <div v-if="gegevens.tab == 'vj'">
-          <n-h4 v-html="samenvattingTekst"></n-h4>
+          <n-h4>{{ samenvattingTekst }}</n-h4>
           Toon het verschil van <b>{{ gegevens.visualisatie.jaar }}</b> ten opzichte van &nbsp;<n-select
             v-model:value="gegevens.visualisatie.jaar2"
             :options="jaren"
@@ -75,7 +75,7 @@
           <div v-else id="vj"></div>
         </div>
         <div v-if="gegevens.tab == 'bd'">
-          <n-h4 v-html="samenvattingTekst"></n-h4>
+          <n-h4>{{ samenvattingTekst }}</n-h4>
           <n-divider />
           <TabelComponent v-if="gegevens.visualisatie.type == 't'" :gegevens="gegevens" />
           <n-space v-else vertical>
@@ -166,7 +166,6 @@ export default {
     tabsRef: ref(null);
     tabRef: ref("intro");
     tabel: ref(null);
-    samenvattingTekst: ref("");
     layoutVertical: false;
     jaren: [];
   },
@@ -194,6 +193,7 @@ export default {
         },
       },
       legendaData: { grafiek: {}, netto: {}, bruto: {} },
+      samenvattingTekst: "",
     };
   },
   mounted() {

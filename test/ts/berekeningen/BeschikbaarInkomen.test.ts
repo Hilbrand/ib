@@ -184,6 +184,7 @@ test("Bereken 2024 beschikbaar inkomen 10000 minstverdiener, huur", () => {
     hraMax: 0,
     iack: 423,
     iackMax: 423,
+    iackPartner: 0,
     ibBox1: 3612,
     kb: 2736,
     kgb: 4872,

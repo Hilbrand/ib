@@ -36,7 +36,7 @@ const brutoVerdiener: PersoonType = { leeftijd: LeeftijdType.V, inkomen_type: In
 // Testen voor samenvatting en bestandsnaam
 
 test("Samenvatting alleenstaande, 2 kinderen 6-11, huur 674", () => {
-  const expected = "Alleenstaande met twee kinderen tussen 6 en 11 jaar, maandelijkse huur &euro; 674";
+  const expected = "Alleenstaande met twee kinderen tussen 6 en 11 jaar, maandelijkse huur € 674";
   const gegevens = alleenstaande2KinderenHuur("bi");
 
   const tekst = maakSamenvatting(gegevens);
@@ -49,7 +49,7 @@ test("Samenvatting alleenstaande, 2 kinderen 6-11, huur 674", () => {
 test("Samenvatting eenverdiener, 1 kind 0-5, 2 kinderen 6-11, koop", () => {
   const expected =
     "Eenverdiener met een kind tussen 0 en 5 jaar en twee kinderen tussen 6 en 11 jaar, " +
-    "jaarlijkse hypotheek rente &euro; 13482 voor een huis met WOZ-waarde: &euro; 315000";
+    "jaarlijkse hypotheek rente € 13482 voor een huis met WOZ-waarde: € 315000";
   const gegevens = eenverdiener2kinderenKoop("bi");
   gegevens.personen.push({ leeftijd: LeeftijdType.K05 });
 
@@ -63,7 +63,7 @@ test("Samenvatting eenverdiener, 1 kind 0-5, 2 kinderen 6-11, koop", () => {
 test("Samenvatting meerdere verdieners, 2 kinderen 6-11, koop", () => {
   const expected =
     "Meerdere verdieners met twee kinderen tussen 6 en 11 jaar, " +
-    "jaarlijkse hypotheek rente &euro; 13482 voor een huis met WOZ-waarde: &euro; 315000";
+    "jaarlijkse hypotheek rente € 13482 voor een huis met WOZ-waarde: € 315000";
   const gegevens = eenverdiener2kinderenKoop("bi");
   gegevens.personen.push({ leeftijd: LeeftijdType.V, bruto_inkomen: 10000 });
 
@@ -77,7 +77,7 @@ test("Samenvatting meerdere verdieners, 2 kinderen 6-11, koop", () => {
 test("Samenvatting Meest verdiener, 2 kinderen 6-11, koop", () => {
   const expected =
     "Meestverdiener met twee kinderen tussen 6 en 11 jaar, " +
-    "jaarlijkse hypotheek rente &euro; 13482 voor een huis met WOZ-waarde: &euro; 315000";
+    "jaarlijkse hypotheek rente € 13482 voor een huis met WOZ-waarde: € 315000";
   const gegevens = eenverdiener2kinderenKoop("bi");
   gegevens.personen.push({ leeftijd: LeeftijdType.V, inkomen_type: InkomenType.PERCENTAGE, percentage: 50 });
 

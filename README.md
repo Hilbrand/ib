@@ -43,6 +43,10 @@ https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/priv
 
 Maximaal, inkomensgrens, opbouwpercentage.
 
+De partner met het laagste arbeidsinkomen krijgt de korting. Is dat niet de eerste persoon, dan telt het voordeel van
+de partner mee in het netto inkomen. Zo lijkt het niet alsof het huishouden de korting kwijtraakt als de eerste persoon
+meer gaat verdienen dan de partner.
+
 https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2025
 
 ## Kindgebonden budget

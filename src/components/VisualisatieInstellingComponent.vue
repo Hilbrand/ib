@@ -72,7 +72,7 @@
       Stappen
       <n-input-number
         placeholder="Stappen van inkomen"
-        min="0"
+        min="1"
         step="100"
         size="small"
         v-model:value="visualisatie.stap"

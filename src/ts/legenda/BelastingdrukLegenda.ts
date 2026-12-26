@@ -50,7 +50,7 @@ export class BelastingdrukLegenda extends Legenda {
     ld.totals = [
       {
         naam: "bruto belasting",
-        percentage: this.percentage((100 * b.ibBox1) / b.arbeidsinkomen),
+        percentage: this.percentage(b.arbeidsinkomen > 0 ? (100 * b.ibBox1) / b.arbeidsinkomen : 0),
         bedrag: this.geld(b.ibBox1),
       },
     ];

@@ -137,6 +137,7 @@ export type BerekenInvoerType = {
   toeslagenpartner: boolean;
   aow: boolean;
   kinderbijslag: number;
+  kindJongerDan12: boolean;
   maxKindgebondenBudget: number;
   nk?: number;
   huren: boolean;
@@ -162,6 +163,7 @@ export type BerekenResultaatType = {
   akMax?: number;
   iack: number;
   iackMax?: number;
+  iackPartner?: number; // voordeel van de partner door de iack, undefined als dat niet kan voorkomen
   nvzk: number; // niet-verzilverde heffingskortingen
   kb: number;
   kgb: number;

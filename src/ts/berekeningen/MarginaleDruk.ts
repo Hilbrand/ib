@@ -30,6 +30,8 @@ import functies from "../functies";
 import { BerekenModel, Presentatie } from "./BerekenModel";
 import { VergelijkBerekening } from "./VergelijkBerekenen";
 
+const VERREKEN_VOLGORDE = ["inkomenafh. combi krt", "arbeidskorting", "alg. heffingskorting", "netto loon belasting"];
+
 export class MarginaleDruk extends BerekenModel implements Presentatie {
   vergelijker: VergelijkBerekening;
   bi: Berekenen;
@@ -99,21 +101,43 @@ export class MarginaleDruk extends BerekenModel implements Presentatie {
     return functies.afronden(this.percentage(getal, resultaat.brutoloon, true), 1);
   }
 
+  /**
+   * De grafiek toont alleen verlies. Staat daar een voordeel tegenover, dan is het totaal van de lagen hoger dan de
+   * marginale druk. Bijvoorbeeld als de combinatiekorting vervalt en daardoor meer algemene heffingskorting verzilverd
+   * kan worden. Dat voordeel wordt hier verrekend, eerst met de kortingen en de belasting.
+   */
+  verrekenVoordelen(lagen: SerieType[], marginaleDruk: number) {
+    const volgorde = (laag: SerieType) => (VERREKEN_VOLGORDE.indexOf(laag.type) + 1 || VERREKEN_VOLGORDE.length + 1);
+    let voordeel = lagen.reduce((som, laag) => som + laag.getal, 0) - marginaleDruk;
+
+    [...lagen]
+      .sort((a, b) => volgorde(a) - volgorde(b))
+      .forEach((laag) => {
+        const deel = Math.min(laag.getal, functies.negatiefIsNul(voordeel));
+
+        laag.getal = functies.afronden(laag.getal - deel, 1);
+        voordeel -= deel;
+      });
+  }
+
   verzamelGrafiekSeries(series: SerieType[], inkomen: number, nettoZonderKinderbijslag: boolean): BerekenResultaatType {
     const resultaat = this.bereken(inkomen, nettoZonderKinderbijslag);
     const id = inkomen * this.getIndexFactor();
+    const lagen = [] as SerieType[];
 
-    series.push({
+    lagen.push({
       id: id,
       type: "netto loon belasting",
       getal: this.toon(resultaat.nettoloonBelastingGrafiek, resultaat),
     });
-    this.verzamelGrafiekSeriesInkomen(series, resultaat, id, this);
-    series.push({
+    this.verzamelGrafiekSeriesInkomen(lagen, resultaat, id, this);
+    lagen.push({
       id: id,
       type: "pensioen premie",
       getal: this.toon(resultaat.pensioenPremie, resultaat),
     });
+    this.verrekenVoordelen(lagen, resultaat.marginaleDruk);
+    series.push(...lagen);
     return resultaat;
   }
 }

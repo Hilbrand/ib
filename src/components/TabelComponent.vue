@@ -34,8 +34,11 @@ import {
   biKoopKolommen,
   bdKolommen,
   vjHuurKolommen,
+  vjKoopKolommen,
+  metIackPartnerKolom,
 } from "../ts/tabellen/tabel_kolommen";
 import algemeen from "../ts/berekeningen/algemeen";
+import { heeftKindJongerDan12, partnerMetInkomen } from "../ts/functies";
 import { maakBestandsnaam } from "../ts/samenvatting";
 
 const props = defineProps<{
@@ -50,6 +53,14 @@ const downloadCsv = () =>
   tableRef.value?.downloadCsv({ keepOriginalData: true, fileName: maakBestandsnaam(props.gegevens) });
 
 const kolommen = computed<DataTableColumns>(() => {
+  const { personen } = props.gegevens;
+
+  return heeftKindJongerDan12(personen) && partnerMetInkomen(personen)
+    ? metIackPartnerKolom(basisKolommen())
+    : basisKolommen();
+});
+
+function basisKolommen(): DataTableColumns {
   const huur = props.gegevens.wonen.woning_type === WoningType.HUUR;
   switch (props.gegevens.tab) {
     case TabType.BI:
@@ -59,9 +70,9 @@ const kolommen = computed<DataTableColumns>(() => {
     case TabType.BD:
       return bdKolommen();
     case TabType.VJ:
-      return huur ? vjHuurKolommen(props.gegevens.personen) : biKoopKolommen();
+      return huur ? vjHuurKolommen(props.gegevens.personen) : vjKoopKolommen(props.gegevens.personen);
   }
-});
+}
 
 let timer: NodeJS.Timeout | null = null;
 

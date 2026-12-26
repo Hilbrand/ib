@@ -124,5 +124,12 @@ export abstract class BerekenModel {
         getal: presentatie.toon(resultaat.kgb, resultaat),
       }
     );
+    if (resultaat.iackPartner !== undefined) {
+      series.push({
+        id: id,
+        type: "combi krt partner",
+        getal: presentatie.toon(resultaat.iackPartner, resultaat),
+      });
+    }
   }
 }
