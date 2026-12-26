@@ -1421,6 +1421,54 @@ const WML = {
   2023: 23940,
 };
 
+// Studieschuld aflossen bij DUO
+// https://duo.nl/particulier/studieschuld-terugbetalen/berekening-maandbedrag.jsp
+
+const STUDIESCHULD = {
+  // Belastbaar minimumloon per jaar van terugbetalen. Dit is het minimumloon in het peiljaar: 2 jaar eerder.
+  MINIMUMLOON: {
+    2027: 28405.73,
+    2026: 26819.42,
+    2025: 25069.82, // Afgeleid van vrijstelling SF15: 21058.65 / 84%
+    PD2025: 25069.82,
+    2024: 22356, // Drempelinkomen zorgtoeslag 2022, afgerond op hele euro's
+    2023: 21835, // Drempelinkomen zorgtoeslag 2021, afgerond op hele euro's
+  },
+  // vrijstellingLaag: alleenstaande zonder kinderen, vrijstellingHoog: met partner of alleenstaande ouder.
+  // Beide als factor van het minimumloon.
+  // minimumDraagkracht: onder dit bedrag per maand hoeft er niet betaald te worden.
+  // minimumTermijn: het wettelijk maandbedrag is minimaal dit bedrag.
+  // looptijd: maximale looptijd in jaren.
+  REGELS: {
+    SF35: {
+      vrijstellingLaag: 1,
+      vrijstellingHoog: 1.43,
+      draagkracht: 0.04,
+      minimumDraagkracht: 5,
+      minimumTermijn: 5,
+      looptijd: 35,
+    },
+    SF15: {
+      vrijstellingLaag: 0.84,
+      vrijstellingHoog: 1.2,
+      draagkracht: 0.12,
+      minimumDraagkracht: 0,
+      minimumTermijn: 45.41,
+      looptijd: 15,
+    },
+  },
+  // Rentepercentages waarmee een nieuwe periode van 5 jaar begint.
+  // https://duo.nl/particulier/rente/rente-voor-terugbetalers.jsp
+  RENTE: {
+    2027: { SF35: 2.7, SF15: 3.28 },
+    2026: { SF35: 2.33, SF15: 2.29 },
+    2025: { SF35: 2.57, SF15: 2.21 },
+    PD2025: { SF35: 2.57, SF15: 2.21 },
+    2024: { SF35: 2.56, SF15: 2.95 },
+    2023: { SF35: 0.46, SF15: 1.78 },
+  },
+};
+
 const BALKENENDENORM = 223000;
 const AVG_HUUR = {
   2027: 772,
@@ -1450,5 +1498,6 @@ export default {
   AVG_WOZ,
   AVG_RENTE,
   WML,
+  STUDIESCHULD,
 };
 // https://www.rijksfinancien.nl/belastingplan-2027

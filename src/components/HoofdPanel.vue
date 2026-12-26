@@ -3,6 +3,12 @@
     <div id="infoBar">
       <HuishoudenComponent :personen="gegevens.personen" />
       <WonenComponent :jaar="gegevens.visualisatie.jaar" :wonen="gegevens.wonen" />
+      <StudieschuldComponent
+        :jaar="gegevens.visualisatie.jaar"
+        :personen="gegevens.personen"
+        v-model:studieschuld="gegevens.studieschuld"
+        v-model:studieschuldPartner="gegevens.studieschuldPartner"
+      />
       <VisualisatieInstellingComponent :instellingen="gegevens.visualisatie" />
     </div>
     <div>
@@ -144,6 +150,7 @@ import { ref, nextTick } from "vue";
 import IntroPagina from "./IntroPagina.vue";
 import HuishoudenComponent from "./HuishoudenComponent.vue";
 import WonenComponent from "./WonenComponent.vue";
+import StudieschuldComponent from "./StudieschuldComponent.vue";
 import VisualisatieInstellingComponent from "./VisualisatieInstellingComponent.vue";
 import TabelComponent from "./TabelComponent.vue";
 import Legenda from "./Legenda.vue";
@@ -156,6 +163,7 @@ export default {
   components: {
     HuishoudenComponent,
     WonenComponent,
+    StudieschuldComponent,
     VisualisatieInstellingComponent,
     IntroPagina,
     TabelComponent,

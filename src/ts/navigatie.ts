@@ -24,12 +24,15 @@ import {
   PeriodeType,
   PersoonType,
   SalarisVerhogingType,
+  StudieschuldRegelType,
+  StudieschuldType,
   VisualisatieType,
   VisualisatieTypeType,
   WonenType,
   WoningType,
 } from "./types";
 import data from "@/js/belasting/belasting_data";
+import { toeslagenPartner } from "./functies";
 
 /*
  * Helper JavaScript om navigatie van en naar JSON objecten om te zetten.
@@ -159,6 +162,24 @@ function wonenNavigatieNaarJson(queryParams: any[]): WonenType {
   }
   return wonen;
 }
+
+function studieschuldNavigatieNaarJson(queryParam?: string): StudieschuldType | undefined {
+  const [regel, schuld, rente, looptijd] = queryParam?.split(KEY_VALUE_SPLIT) || [];
+
+  if (!Object.values(StudieschuldRegelType).includes(regel as StudieschuldRegelType)) {
+    return undefined;
+  }
+  const maxLooptijd = data.STUDIESCHULD.REGELS[regel].looptijd;
+  const positief = (v: string) => Math.max(0, Number(v) || 0);
+
+  return {
+    regel: regel as StudieschuldRegelType,
+    schuld: positief(schuld),
+    rente: positief(rente),
+    looptijd: Math.min(maxLooptijd, positief(looptijd) || maxLooptijd),
+  };
+}
+
 export function standardVisualisatie(): VisualisatieType {
   return {
     type: VisualisatieTypeType.G,
@@ -242,6 +263,14 @@ export function navigatieNaarJson(query: NavigatieType): InvoerGegevensType {
   copyNavigatieNaarJson(query?.p, basis.personen, personenNavigatieNaarJson);
   copyNavigatieNaarJson(query?.w, basis.wonen, wonenNavigatieNaarJson);
   copyNavigatieNaarJson(query?.v || query?.grafiek, basis.visualisatie, visualisatieNavigatieNaarJson);
+  const studieschuld = studieschuldNavigatieNaarJson(query?.s);
+  if (studieschuld) {
+    basis.studieschuld = studieschuld;
+  }
+  const studieschuldPartner = studieschuldNavigatieNaarJson(query?.sp);
+  if (studieschuldPartner) {
+    basis.studieschuldPartner = studieschuldPartner;
+  }
   return basis;
 }
 
@@ -281,6 +310,13 @@ function wonenJsonNaarNavigatie(wonen: WonenType): any[] {
   return nav;
 }
 
+// s=<regel>;<schuld>;<rentepercentage>;<resterende looptijd in jaren>, alleen aanwezig als er een studieschuld is.
+// sp=<zelfde formaat als s>, studieschuld van de partner.
+
+function studieschuldJsonNaarNavigatie(studieschuld: StudieschuldType): any[] {
+  return [studieschuld.regel, studieschuld.schuld || 0, studieschuld.rente || 0, studieschuld.looptijd || 0];
+}
+
 function visualisatieJsonNaarNavigatie(vis: VisualisatieType): any[] {
   const sv = vis.svt == SalarisVerhogingType.A ? vis.sv_abs : vis.sv_p;
   const em = vis.extraMaand ? "t" : "f";
@@ -292,6 +328,11 @@ export function jsonNaarNavigatie(json: InvoerGegevensType): NavigatieType {
     tab: json.tab,
     p: jsonArrayNaarNavigatie(personenJsonNaarNavigatie(json.personen)),
     w: jsonArrayNaarNavigatie(wonenJsonNaarNavigatie(json.wonen)),
+    ...(json.studieschuld && { s: jsonArrayNaarNavigatie(studieschuldJsonNaarNavigatie(json.studieschuld)) }),
+    ...(json.studieschuldPartner &&
+      toeslagenPartner(json.personen) && {
+        sp: jsonArrayNaarNavigatie(studieschuldJsonNaarNavigatie(json.studieschuldPartner)),
+      }),
     v: jsonArrayNaarNavigatie(visualisatieJsonNaarNavigatie(json.visualisatie)),
   };
 }

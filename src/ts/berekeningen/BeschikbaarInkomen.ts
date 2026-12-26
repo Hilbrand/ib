@@ -55,10 +55,12 @@ export class BeschikbaarInkomen extends BerekenModel implements Presentatie {
   verzamelGrafiekSeries(series: SerieType[], inkomen: number, nettoZonderKinderbijslag: boolean): BerekenResultaatType {
     const resultaat = this.bi.bereken(inkomen, nettoZonderKinderbijslag);
     const id = inkomen * this.getIndexFactor();
+    // Aflossing van studieschuld gaat van netto af, zodat het totaal van de grafiek het beschikbaar inkomen is.
+    const netto = functies.negatiefIsNul(resultaat.nettoArbeidsinkomen - (resultaat.studieschuld || 0));
     series.push({
       id: id,
       type: "netto",
-      getal: this.toon(resultaat.nettoArbeidsinkomen, resultaat),
+      getal: this.toon(netto, resultaat),
     });
     this.verzamelGrafiekSeriesInkomen(series, resultaat, id, this);
     return resultaat;

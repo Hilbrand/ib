@@ -125,4 +125,22 @@ export abstract class BerekenModel {
       }
     );
   }
+
+  /**
+   * Voegt de aflossing van de studieschuld toe aan de grafiek, alleen als er een studieschuld is.
+   */
+  verzamelGrafiekSeriesStudieschuld(
+    series: SerieType[],
+    resultaat: BerekenResultaatType,
+    id: number,
+    presentatie: Presentatie
+  ) {
+    if (resultaat.studieschuld !== undefined) {
+      series.push({
+        id: id,
+        type: "aflossing studieschuld",
+        getal: presentatie.toon(resultaat.studieschuld, resultaat),
+      });
+    }
+  }
 }

@@ -52,11 +52,17 @@ export class VergelijkBerekening {
     const Δkb = this.delta(berekening1.kb, berekening2.kb);
     const Δkgb = this.delta(berekening1.kgb, berekening2.kgb);
 
+    // Net als bij pensioenpremie is meer aflossen negatief, omdat het van het netto inkomen af gaat.
+    const Δstudieschuld =
+      berekening1.studieschuld === undefined
+        ? undefined
+        : this.delta(berekening2.studieschuld, berekening1.studieschuld);
+
     const Δnettoloon = berekening2.nettoloon - berekening1.nettoloon;
     const ΔnettoInkomen = this.delta(berekening1.nettoInkomen, berekening2.nettoInkomen);
     const Δhuurtoeslag = this.gegevens.wonen.woning_type === WoningType.HUUR ? Δwonen : 0;
 
-    const ΔnettoArbeidsinkomen = Δnettoloon + (Δzt + Δhuurtoeslag + Δkb + Δkgb);
+    const ΔnettoArbeidsinkomen = Δnettoloon + (Δzt + Δhuurtoeslag + Δkb + Δkgb) + (Δstudieschuld || 0);
 
     const ΔnettoloonBelasting = this.delta(berekening1.nettoloonBelasting, berekening2.nettoloonBelasting);
     // Als toonNegatieveGetallen dan trek positieve kortingen van loonbelasting af omdat inverse geen positieve
@@ -97,6 +103,7 @@ export class VergelijkBerekening {
       wonen: Δwonen,
       kb: Δkb,
       kgb: Δkgb,
+      studieschuld: Δstudieschuld,
     } as BerekenResultaatType;
   }
 }

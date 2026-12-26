@@ -89,6 +89,7 @@ export class JaarVergelijken extends BerekenModel implements Presentatie {
     });
 
     this.verzamelGrafiekSeriesInkomen(series, resultaat, id, this);
+    this.verzamelGrafiekSeriesStudieschuld(series, resultaat, id, this);
     return resultaat;
   }
 }
