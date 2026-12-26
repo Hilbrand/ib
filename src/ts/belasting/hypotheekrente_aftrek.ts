@@ -40,9 +40,9 @@ function hypotheekRenteAftrek(jaar: string, rente: number, wozWaarde: number): n
   const ew = ewf - rente;
 
   // Als uw eigenwoningforfait hoger is dan uw hypotheekrenteaftrek.
-  // Dan telt uw eigenwoningforfait maar voor een klein deel mee.
+  // Dan is een percentage (kSchuldFactor) van het verschil aftrekbaar, en telt alleen de rest mee als inkomen.
   // Vanwege de zogenoemde ‘Wet Hillen’
-  return -Math.floor(ew > 0 ? ew * ksfj : ew);
+  return -Math.floor(ew > 0 ? ew - ew * ksfj : ew);
 }
 
 export default {

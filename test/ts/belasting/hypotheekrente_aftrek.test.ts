@@ -19,9 +19,9 @@ import ha from "../../../src/ts/belasting/hypotheekrente_aftrek";
 
 const JAAR: string = "2023";
 
-// (400 - 1050) * 83.33
+// (1050 - 400) * (1 - 83.333%)
 test("Hypotheek kleine schuld is optelling", () => {
-  expect(ha.hypotheekRenteAftrek(JAAR, 400, 300000)).toEqual(-541);
+  expect(ha.hypotheekRenteAftrek(JAAR, 400, 300000)).toEqual(-108);
 });
 
 // 4000 - 1050 = 2950
@@ -32,4 +32,9 @@ test("Hypotheek schuld", () => {
 // 50.000 - (4200 + (3.000.000 - 1.200.000) * 2.35%)
 test("Hypotheek schuld duur huis", () => {
   expect(ha.hypotheekRenteAftrek(JAAR, 50000, 3000000)).toEqual(3500);
+});
+
+// Voorbeeld Belastingdienst: van € 200 verschil is in 2027 € 135 aftrekbaar, en telt € 65 mee als inkomen.
+test("Alleen het niet aftrekbare deel telt mee als inkomen", () => {
+  expect(ha.hypotheekRenteAftrek("2027", 850, 300000)).toEqual(-65);
 });
