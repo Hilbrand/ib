@@ -128,15 +128,14 @@ export class Berekenen {
     let maxBelastingNaAK = functies.negatiefIsNul(ibBox1 - arbeidskorting);
 
     // Inkomensafhankelijke combinatie korting, alleen als er een kind jonger dan 12 jaar is.
-    let inACKMax =
-      this.algemeneGegevens.kindJongerDan12
-        ? iack.inkomensafhankelijkeCombinatiekorting(
-            this.jaar,
-            arbeidsinkomen,
-            anderenArbeidsinkomen,
-            this.algemeneGegevens.aow
-          )
-        : 0;
+    let inACKMax = this.algemeneGegevens.kindJongerDan12
+      ? iack.inkomensafhankelijkeCombinatiekorting(
+          this.jaar,
+          arbeidsinkomen,
+          anderenArbeidsinkomen,
+          this.algemeneGegevens.aow
+        )
+      : 0;
     let inACK = Math.min(maxBelastingNaAK, inACKMax);
     let maxBelastingNaIACK = functies.negatiefIsNul(maxBelastingNaAK - inACK);
 
