@@ -114,7 +114,11 @@ export function maakSamenvatting(gegevens: InvoerGegevensType): string {
   }
   if (gegevens.studieschuld) {
     const { regel, schuld, rente } = gegevens.studieschuld;
-    tekst += ", studieschuld (" + regel + ") van &euro; " + (schuld || 0) + " met " + (rente || 0) + "% rente";
+    tekst += ", studieschuld (" + regel + ") van € " + (schuld || 0) + " met " + (rente || 0) + "% rente";
+  }
+  if (gegevens.studieschuldPartner && functies.toeslagenPartner(gegevens.personen)) {
+    const { regel, schuld, rente } = gegevens.studieschuldPartner;
+    tekst += ", studieschuld partner (" + regel + ") van € " + (schuld || 0) + " met " + (rente || 0) + "% rente";
   }
   return tekst;
 }
@@ -136,7 +140,7 @@ export function maakBestandsnaam(gegevens: InvoerGegevensType): string {
     tekst += tekstKindTekst(aantalKinderen) + "-";
   }
   tekst += functies.isHuur(gegevens.wonen) ? "huurwoning" : "koopwoning";
-  tekst += gegevens.studieschuld ? "-studieschuld" : "";
+  tekst += functies.heeftStudieschuld(gegevens) ? "-studieschuld" : "";
   return tekst;
 }
 

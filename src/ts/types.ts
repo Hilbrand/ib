@@ -73,7 +73,7 @@ export enum StudieschuldRegelType {
 }
 
 /**
- * Studieschuld van de eerste persoon.
+ * Studieschuld van de eerste persoon of van de partner.
  */
 export type StudieschuldType = {
   regel: StudieschuldRegelType;
@@ -158,6 +158,7 @@ export type InvoerGegevensType = {
   personen: PersoonType[];
   wonen: WonenType;
   studieschuld?: StudieschuldType; // undefined als er geen studieschuld is
+  studieschuldPartner?: StudieschuldType; // telt alleen mee als er een partner is
   visualisatie: VisualisatieType;
 };
 
@@ -197,7 +198,8 @@ export type BerekenResultaatType = {
   wonen: number;
   hraMax?: number;
   zt: number;
-  studieschuld?: number; // aflossing studieschuld, undefined als er geen studieschuld is
+  studieschuld?: number; // aflossing studieschuld inclusief partner, undefined als er geen studieschuld is
+  studieschuldPartner?: number; // deel van de aflossing dat van de partner is
 };
 
 export type BeschikbaarInkomenResultaatType = {} & BerekenResultaatType;
@@ -242,6 +244,7 @@ export type NavigatieType = {
   p?: string;
   w?: string;
   s?: string;
+  sp?: string;
   grafiek?: string; // vervangen door visualisatie
   v?: string;
 };

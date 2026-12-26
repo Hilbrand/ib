@@ -66,6 +66,9 @@ export class BeschikbaarInkomenLegenda extends Legenda {
     if (b.studieschuld !== undefined) {
       ld.totals.push({ naam: "aflossing studieschuld", bedrag: this.geld(b.studieschuld) });
     }
+    if (b.studieschuldPartner !== undefined) {
+      ld.totals.push({ naam: "- waarvan partner", bedrag: this.geld(b.studieschuldPartner) });
+    }
     return ld;
   }
 

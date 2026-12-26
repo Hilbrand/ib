@@ -63,6 +63,28 @@ function wettelijkMaandbedrag(studieschuld: StudieschuldType): number {
 }
 
 /**
+ * De draagkracht per jaar: een percentage van het inkomen boven de vrijstelling.
+ *
+ * @param inkomen toetsingsinkomen inclusief dat van de partner
+ */
+function draagkracht(jaar: string, inkomen: number, personen: PersoonType[], regel: string): number {
+  const regelData = data.STUDIESCHULD.REGELS[regel];
+  const bedrag = negatiefIsNul(inkomen - vrijstelling(jaar, regel, personen)) * regelData.draagkracht;
+
+  return bedrag < 12 * regelData.minimumDraagkracht ? 0 : bedrag;
+}
+
+/**
+ * Het bedrag per jaar dat maximaal wordt afgelost. Door het minimum maandbedrag kan een kleine schuld binnen het jaar
+ * zijn afgelost.
+ */
+function maximaleAflossing(studieschuld: StudieschuldType): number {
+  const schuldMetRente = (studieschuld.schuld || 0) * (1 + (studieschuld.rente || 0) / 100);
+
+  return Math.min(schuldMetRente, 12 * wettelijkMaandbedrag(studieschuld));
+}
+
+/**
  * Berekent de aflossing per jaar: het wettelijk maandbedrag, of de draagkracht als die lager is.
  *
  * @param inkomen toetsingsinkomen inclusief dat van de partner
@@ -74,24 +96,51 @@ function aflossing(
   personen: PersoonType[],
   studieschuld?: StudieschuldType
 ): number | undefined {
-  if (!studieschuld) {
-    return undefined;
-  }
-  const regelData = data.STUDIESCHULD.REGELS[studieschuld.regel];
-  const inkomenBovenVrijstelling = negatiefIsNul(inkomen - vrijstelling(jaar, studieschuld.regel, personen));
-  const draagkracht = (inkomenBovenVrijstelling * regelData.draagkracht) / 12;
+  return (
+    studieschuld &&
+    Math.round(Math.min(maximaleAflossing(studieschuld), draagkracht(jaar, inkomen, personen, studieschuld.regel)))
+  );
+}
 
-  if (draagkracht < regelData.minimumDraagkracht) {
-    return 0;
-  }
-  // Door het minimum maandbedrag kan een kleine schuld binnen het jaar zijn afgelost.
-  const schuldMetRente = (studieschuld.schuld || 0) * (1 + (studieschuld.rente || 0) / 100);
+/**
+ * Berekent de aflossing per jaar van de eerste persoon en van de partner.
+ *
+ * Als beide partners een studieschuld hebben wordt de draagkracht over het gezamenlijke inkomen verdeeld naar ieders
+ * aandeel in dat inkomen. Wat iemand niet nodig heeft voor de eigen aflossing gaat naar de partner.
+ * Wet studiefinanciering 2000, artikel 6.14 lid 1. Vallen de schulden onder verschillende regels, dan geldt voor ieder
+ * de vrijstelling en het percentage van de eigen regel (https://zoek.officielebekendmakingen.nl/kst-34035-3.html).
+ */
+function aflossingen(
+  jaar: string,
+  inkomen: number,
+  partnerInkomen: number,
+  personen: PersoonType[],
+  eigenSchuld?: StudieschuldType,
+  partnerSchuld?: StudieschuldType
+): { eigen?: number; partner?: number } {
+  const totaal = inkomen + partnerInkomen;
 
-  return Math.round(Math.min(schuldMetRente, 12 * Math.min(wettelijkMaandbedrag(studieschuld), draagkracht)));
+  if (!eigenSchuld || !partnerSchuld) {
+    return {
+      eigen: aflossing(jaar, totaal, personen, eigenSchuld),
+      partner: aflossing(jaar, totaal, personen, partnerSchuld),
+    };
+  }
+  const aandeel = totaal > 0 ? inkomen / totaal : 0;
+  const eigenDraagkracht = aandeel * draagkracht(jaar, totaal, personen, eigenSchuld.regel);
+  const partnerDraagkracht = (1 - aandeel) * draagkracht(jaar, totaal, personen, partnerSchuld.regel);
+  const eigenMaximum = maximaleAflossing(eigenSchuld);
+  const partnerMaximum = maximaleAflossing(partnerSchuld);
+
+  return {
+    eigen: Math.round(Math.min(eigenMaximum, eigenDraagkracht + negatiefIsNul(partnerDraagkracht - partnerMaximum))),
+    partner: Math.round(Math.min(partnerMaximum, partnerDraagkracht + negatiefIsNul(eigenDraagkracht - eigenMaximum))),
+  };
 }
 
 export default {
   aflossing,
+  aflossingen,
   vrijstelling,
   wettelijkMaandbedrag,
 };

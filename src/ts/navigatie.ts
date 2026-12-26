@@ -32,6 +32,7 @@ import {
   WoningType,
 } from "./types";
 import data from "@/js/belasting/belasting_data";
+import { toeslagenPartner } from "./functies";
 
 /*
  * Helper JavaScript om navigatie van en naar JSON objecten om te zetten.
@@ -266,6 +267,10 @@ export function navigatieNaarJson(query: NavigatieType): InvoerGegevensType {
   if (studieschuld) {
     basis.studieschuld = studieschuld;
   }
+  const studieschuldPartner = studieschuldNavigatieNaarJson(query?.sp);
+  if (studieschuldPartner) {
+    basis.studieschuldPartner = studieschuldPartner;
+  }
   return basis;
 }
 
@@ -306,6 +311,7 @@ function wonenJsonNaarNavigatie(wonen: WonenType): any[] {
 }
 
 // s=<regel>;<schuld>;<rentepercentage>;<resterende looptijd in jaren>, alleen aanwezig als er een studieschuld is.
+// sp=<zelfde formaat als s>, studieschuld van de partner.
 
 function studieschuldJsonNaarNavigatie(studieschuld: StudieschuldType): any[] {
   return [studieschuld.regel, studieschuld.schuld || 0, studieschuld.rente || 0, studieschuld.looptijd || 0];
@@ -323,6 +329,10 @@ export function jsonNaarNavigatie(json: InvoerGegevensType): NavigatieType {
     p: jsonArrayNaarNavigatie(personenJsonNaarNavigatie(json.personen)),
     w: jsonArrayNaarNavigatie(wonenJsonNaarNavigatie(json.wonen)),
     ...(json.studieschuld && { s: jsonArrayNaarNavigatie(studieschuldJsonNaarNavigatie(json.studieschuld)) }),
+    ...(json.studieschuldPartner &&
+      toeslagenPartner(json.personen) && {
+        sp: jsonArrayNaarNavigatie(studieschuldJsonNaarNavigatie(json.studieschuldPartner)),
+      }),
     v: jsonArrayNaarNavigatie(visualisatieJsonNaarNavigatie(json.visualisatie)),
   };
 }

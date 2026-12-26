@@ -181,7 +181,7 @@ test.each([
 
 test("Samenvatting en bestandsnaam", () => {
   expect(maakSamenvatting(gegevens("bi", "SF35;50000;2.7;35"))).toContain(
-    ", studieschuld (SF35) van &euro; 50000 met 2.7% rente"
+    ", studieschuld (SF35) van € 50000 met 2.7% rente"
   );
   expect(maakBestandsnaam(gegevens("bi", "SF35;50000;2.7;35"))).toBe("bi-alleenstaande-huurwoning-studieschuld");
 });
@@ -191,4 +191,59 @@ test("Kolom studieschuld staat voor netto inkomen", () => {
 
   expect(keys.slice(-2)).toEqual(["studieschuld", "nettoInkomen"]);
   expect(metStudieschuldKolom(bdKolommen())).toEqual(bdKolommen());
+});
+
+// Vrijstelling met partner in 2027: SF35 40620.19, SF15 34086.88
+test.each([
+  // Draagkracht 4% * (80000 - 40620.19) = 1575, verdeeld naar aandeel in het inkomen
+  ["beide SF35", [SF35, 90000], [SF35, 90000], 50000, 30000, 984, 591],
+  ["gelijk inkomen", [SF35, 90000], [SF35, 90000], 40000, 40000, 788, 788],
+  ["partner zonder inkomen", [SF35, 90000], [SF35, 90000], 80000, 0, 1575, 0],
+  // Wettelijk maandbedrag van € 10.000 is 440 per jaar, de rest van de draagkracht gaat naar de ander
+  ["kleine eigen schuld", [SF35, 10000], [SF35, 90000], 50000, 30000, 440, 1135],
+  ["kleine schuld partner", [SF35, 90000], [SF35, 10000], 50000, 30000, 1135, 440],
+  ["beide kleine schuld", [SF35, 10000], [SF35, 10000], 50000, 30000, 440, 440],
+  // SF15: 12% * (80000 - 34086.88) = 5510
+  ["SF35 en SF15", [SF35, 90000], [SF15, 90000], 50000, 30000, 984, 2066],
+  ["onder vrijstelling", [SF35, 90000], [SF35, 90000], 20000, 14000, 0, 0],
+  ["geen inkomen", [SF35, 90000], [SF35, 90000], 0, 0, 0, 0],
+  ["alleen partner heeft schuld", undefined, [SF35, 90000], 50000, 30000, undefined, 1575],
+  ["alleen eerste persoon heeft schuld", [SF35, 90000], undefined, 50000, 30000, 1575, undefined],
+])(
+  "Aflossingen met partner: %s",
+  (_, eigen: any, ander: any, inkomen, partnerInkomen, verwachtEigen, verwachtPartner) => {
+    const schuld = (s) => s && { regel: s[0], schuld: s[1], rente: 2.7, looptijd: s[0] === SF35 ? 35 : 15 };
+    const resultaat = studieschuld.aflossingen("2027", inkomen, partnerInkomen, partner, schuld(eigen), schuld(ander));
+
+    expect(resultaat.eigen).toBe(verwachtEigen);
+    expect(resultaat.partner).toBe(verwachtPartner);
+  }
+);
+
+function metPartner(p: string, s?: string, sp?: string): InvoerGegevensType {
+  return navigatieNaarJson({ tab: "bi", p, w: "huur;700", v: "g;2027;2026;jaar;f;10000,100000;100;a;1000;0", s, sp });
+}
+
+test("Aflossing van partner gaat van beschikbaar inkomen af", () => {
+  const bereken = (invoer: InvoerGegevensType) => new BeschikbaarInkomen(invoer).bereken(50000, false);
+  const zonder = bereken(metPartner("V;V,30000"));
+  const met = bereken(metPartner("V;V,30000", "SF35;10000;2.7;35", "SF35;90000;2.7;35"));
+
+  expect(met).toMatchObject({ studieschuld: 1575, studieschuldPartner: 1135 });
+  expect(met.nettoInkomen).toBe(zonder.nettoInkomen - 1575);
+  // Zonder partner telt de schuld van de partner niet mee
+  expect(bereken(metPartner("V", undefined, "SF35;90000;2.7;35")).studieschuld).toBeUndefined();
+});
+
+test("Navigatie, samenvatting en bestandsnaam met studieschuld van partner", () => {
+  const invoer = metPartner("V;V,30000", undefined, "SF15;12345;2.21;7");
+
+  expect(invoer.studieschuldPartner).toEqual({ regel: SF15, schuld: 12345, rente: 2.21, looptijd: 7 });
+  expect(jsonNaarNavigatie(invoer).sp).toBe("SF15;12345;2.21;7");
+  expect(maakSamenvatting(invoer)).toContain(", studieschuld partner (SF15) van € 12345 met 2.21% rente");
+  expect(maakBestandsnaam(invoer)).toContain("-studieschuld");
+
+  const alleenstaand = metPartner("V", undefined, "SF15;12345;2.21;7");
+  expect(jsonNaarNavigatie(alleenstaand)).not.toHaveProperty("sp");
+  expect(maakSamenvatting(alleenstaand)).not.toContain("studieschuld");
 });

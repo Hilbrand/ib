@@ -18,8 +18,8 @@
       </dd>
       <dt><b>Vergelijk jaren</b></dt>
       <dd>
-        Dit geeft het verschil aan beschikbaar inkomen tussen verschillende jaren weer.
-        Hiermee wordt het effect van aanpassingen in het belastingstelsel zichtbaar.
+        Dit geeft het verschil aan beschikbaar inkomen tussen verschillende jaren weer. Hiermee wordt het effect van
+        aanpassingen in het belastingstelsel zichtbaar.
       </dd>
       <dt><b>Belastingdruk</b></dt>
       <dd>
@@ -34,6 +34,7 @@
       Bij een studieschuld kan ook de aflossing aan DUO worden meegenomen. Die hangt af van het inkomen en verlaagt het
       beschikbaar inkomen en verhoogt de marginale druk. DUO kijkt naar het inkomen van 2 jaar geleden. In de berekening
       is aangenomen dat dit inkomen gelijk is aan het getoonde inkomen. De aflossing telt niet mee in de belastingdruk.
+      Heeft de partner ook een studieschuld, dan worden beide aflossingen van het beschikbaar inkomen afgetrokken.
     </p>
   </n-space>
 </template>

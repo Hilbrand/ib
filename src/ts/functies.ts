@@ -15,7 +15,7 @@
  * along with this program.  If not, see http://www.gnu.org/licenses/.
  */
 
-import { LeeftijdType, PeriodeType, PersoonType, VisualisatieType, WonenType, WoningType } from "./types";
+import { InvoerGegevensType, LeeftijdType, PeriodeType, PersoonType, VisualisatieType, WonenType, WoningType } from "./types";
 
 export function isVolwassene(persoon: PersoonType): boolean {
   return persoon.leeftijd == LeeftijdType.V || persoon.leeftijd == LeeftijdType.AOW;
@@ -43,6 +43,10 @@ export function telKinderen(personen: PersoonType[]): number {
 
 export function toeslagenPartner(personen: PersoonType[]): boolean {
   return telVolwassenen(personen) > 1;
+}
+
+export function heeftStudieschuld(gegevens: InvoerGegevensType): boolean {
+  return !!gegevens.studieschuld || (toeslagenPartner(gegevens.personen) && !!gegevens.studieschuldPartner);
 }
 
 export function eenVerdiener(personen: PersoonType[]): boolean {
@@ -88,6 +92,7 @@ export default {
   isVolwassene,
   eenVerdiener,
   heeftInkomen,
+  heeftStudieschuld,
   negatiefIsNul,
   positiefIsNul,
   telKinderen,

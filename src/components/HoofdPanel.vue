@@ -7,6 +7,7 @@
         :jaar="gegevens.visualisatie.jaar"
         :personen="gegevens.personen"
         v-model:studieschuld="gegevens.studieschuld"
+        v-model:studieschuldPartner="gegevens.studieschuldPartner"
       />
       <VisualisatieInstellingComponent :instellingen="gegevens.visualisatie" />
     </div>

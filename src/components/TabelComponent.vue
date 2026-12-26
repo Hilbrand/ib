@@ -37,6 +37,7 @@ import {
   metStudieschuldKolom,
 } from "../ts/tabellen/tabel_kolommen";
 import algemeen from "../ts/berekeningen/algemeen";
+import { heeftStudieschuld } from "../ts/functies";
 import { maakBestandsnaam } from "../ts/samenvatting";
 
 const props = defineProps<{
@@ -51,7 +52,7 @@ const downloadCsv = () =>
   tableRef.value?.downloadCsv({ keepOriginalData: true, fileName: maakBestandsnaam(props.gegevens) });
 
 const kolommen = computed<DataTableColumns>(() =>
-  props.gegevens.studieschuld ? metStudieschuldKolom(basisKolommen()) : basisKolommen()
+  heeftStudieschuld(props.gegevens) ? metStudieschuldKolom(basisKolommen()) : basisKolommen()
 );
 
 function basisKolommen(): DataTableColumns {
