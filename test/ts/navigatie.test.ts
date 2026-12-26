@@ -209,8 +209,8 @@ test("json naar navigatie", () => {
   expect(jsonNaarNavigatie(jsonHuur)).toEqual(queryHuur);
 });
 
-test("AOW zonder pensioengegevens heeft geen franchise", () => {
-  expect(navigatieNaarJson({ p: "AOW" }).personen[0]).toMatchObject({
+test.each(["AOW", "AOW,W,0", "AOW,W,undefined"])("AOW zonder pensioengegevens heeft geen franchise: %s", (p) => {
+  expect(navigatieNaarJson({ p }).personen[0]).toMatchObject({
     leeftijd: "AOW",
     pensioenFranchise: 0,
     pensioenPremiePercentage: 0,

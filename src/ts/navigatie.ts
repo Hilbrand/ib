@@ -117,8 +117,9 @@ function persoonNavigatieNaarJson(p: any, index: number): PersoonType {
   const drie = len == 3;
   if (index == 0 || drie || vier) {
     // Zonder pensioengegevens kan p een string zijn, dan zou p[2] van "AOW" de letter "W" geven.
-    persoon.pensioenFranchise = (drie ? p[1] : vier && p[2]) || 0;
-    persoon.pensioenPremiePercentage = (drie ? p[2] : vier && p[3]) || 0;
+    // Oude links kunnen die "W" nog bevatten, daarom wordt alles wat geen getal is 0.
+    persoon.pensioenFranchise = +(drie ? p[1] : vier && p[2]) || 0;
+    persoon.pensioenPremiePercentage = +(drie ? p[2] : vier && p[3]) || 0;
   }
   return persoon;
 }
