@@ -166,7 +166,6 @@ export default {
     tabsRef: ref(null);
     tabRef: ref("intro");
     tabel: ref(null);
-    samenvattingTekst: ref("");
     layoutVertical: false;
     jaren: [];
   },
@@ -194,6 +193,7 @@ export default {
         },
       },
       legendaData: { grafiek: {}, netto: {}, bruto: {} },
+      samenvattingTekst: "",
     };
   },
   mounted() {
