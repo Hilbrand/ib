@@ -137,6 +137,17 @@ export class Berekenen {
         )
       : 0;
     let inACK = Math.min(maxBelastingNaAK, inACKMax);
+    // Verdient de eerste persoon het meest, dan krijgt de partner (de eerste andere volwassene) de korting.
+    const partner = functies.partnerMetInkomen(this.personen);
+    const inACKPartner =
+      this.algemeneGegevens.kindJongerDan12 && partner
+        ? iack.voordeelPartner(
+            this.jaar,
+            arbeidsinkomen,
+            anderenArbeidsinkomen[0],
+            partner.leeftijd == LeeftijdType.AOW
+          )
+        : undefined;
     let maxBelastingNaIACK = functies.negatiefIsNul(maxBelastingNaAK - inACK);
 
     // Algemene heffingskorting gaat over arbeidsinkomen + woning inkomen.
@@ -185,7 +196,8 @@ export class Berekenen {
       (nettoZonderKinderbijslag ? 0 : this.algemeneGegevens.kinderbijslag) +
       kindgebondenBudget +
       zorgtoeslag +
-      huurtoeslag;
+      huurtoeslag +
+      (inACKPartner || 0);
 
     return {
       brutoloon: brutoloon,
@@ -203,6 +215,7 @@ export class Berekenen {
       akMax: arbeidskortingMax,
       iack: inACK,
       iackMax: inACKMax,
+      iackPartner: inACKPartner,
       ahk: algemeneHeffingsKorting,
       ahkMax: algemeneHeffingsKortingMax,
       nvzk: nvzk,

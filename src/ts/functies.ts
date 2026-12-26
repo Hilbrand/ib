@@ -29,6 +29,15 @@ export function heeftInkomen(persoon: PersoonType): boolean {
   );
 }
 
+/**
+ * Geeft de partner als die inkomen heeft. De partner is de eerste andere volwassene.
+ */
+export function partnerMetInkomen(personen: PersoonType[]): PersoonType | undefined {
+  const partner = personen.slice(1).find(isVolwassene);
+
+  return partner && heeftInkomen(partner) ? partner : undefined;
+}
+
 export function telPersonen(personen: PersoonType[], controleLeeftijd: LeeftijdType) {
   return personen.filter((p) => p.leeftijd == controleLeeftijd).length;
 }
@@ -94,6 +103,7 @@ export default {
   heeftInkomen,
   heeftKindJongerDan12,
   negatiefIsNul,
+  partnerMetInkomen,
   positiefIsNul,
   telKinderen,
   telPersonen,

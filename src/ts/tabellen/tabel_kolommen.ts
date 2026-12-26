@@ -105,6 +105,12 @@ const IACK_KOLOM: TableBaseColumn = {
   align: "right",
 };
 
+const IACK_PARTNER_KOLOM: TableBaseColumn = {
+  title: "IACK partner",
+  key: "iackPartner",
+  align: "right",
+};
+
 const NVZK_KOLOM: TableBaseColumn = {
   title: "NVZK",
   key: "nvzk",
@@ -294,6 +300,13 @@ export function bdKolommen(): DataTableColumns<BelastingDrukResultaatType> {
   return BD_KOLOMMEN;
 }
 
+/**
+ * Voegt de kolom met het voordeel van de partner door de IACK toe voor de kolom netto inkomen.
+ */
+export function metIackPartnerKolom(kolommen: DataTableColumns<any>): DataTableColumns<any> {
+  return kolommen.flatMap((kolom) => (kolom === NI_KOLOM ? [IACK_PARTNER_KOLOM, kolom] : [kolom]));
+}
+
 export default {
   biHuurKolommen,
   biKoopKolommen,
@@ -302,4 +315,5 @@ export default {
   vjHuurKolommen,
   vjKoopKolommen,
   bdKolommen,
+  metIackPartnerKolom,
 };

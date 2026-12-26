@@ -163,6 +163,7 @@ export type BerekenResultaatType = {
   akMax?: number;
   iack: number;
   iackMax?: number;
+  iackPartner?: number; // voordeel van de partner door de iack, undefined als dat niet kan voorkomen
   nvzk: number; // niet-verzilverde heffingskortingen
   kb: number;
   kgb: number;

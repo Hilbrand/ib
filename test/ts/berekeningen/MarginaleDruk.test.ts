@@ -133,6 +133,7 @@ test("Bereken 2024 marginale druk meestverdiener 45000, 2 kinderen, huur 674", (
     ak: -61,
     akMax: -61,
     anderenArbeidsinkomen: [21969],
+    iackPartner: 0,
     arbeidsinkomen: 938,
     arbeidsinkomen1: 43_287,
     brutoloon1: brutoloon,
