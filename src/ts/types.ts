@@ -64,6 +64,33 @@ export type WonenType = {
   rente?: number;
 };
 
+/**
+ * Terugbetalingsregels van DUO.
+ */
+export enum StudieschuldRegelType {
+  SF35 = "SF35",
+  SF15 = "SF15",
+}
+
+/**
+ * Studieschuld van de eerste persoon.
+ */
+export type StudieschuldType = {
+  regel: StudieschuldRegelType;
+  /**
+   * Huidige hoogte van de schuld.
+   */
+  schuld: number;
+  /**
+   * Rentepercentage per jaar.
+   */
+  rente: number;
+  /**
+   * Resterende looptijd in jaren.
+   */
+  looptijd: number;
+};
+
 export enum PeriodeType {
   MAAND = "maand",
   JAAR = "jaar",
@@ -130,6 +157,7 @@ export type InvoerGegevensType = {
   tab: string;
   personen: PersoonType[];
   wonen: WonenType;
+  studieschuld?: StudieschuldType; // undefined als er geen studieschuld is
   visualisatie: VisualisatieType;
 };
 
@@ -169,6 +197,7 @@ export type BerekenResultaatType = {
   wonen: number;
   hraMax?: number;
   zt: number;
+  studieschuld?: number; // aflossing studieschuld, undefined als er geen studieschuld is
 };
 
 export type BeschikbaarInkomenResultaatType = {} & BerekenResultaatType;
@@ -212,6 +241,7 @@ export type NavigatieType = {
   tab?: string;
   p?: string;
   w?: string;
+  s?: string;
   grafiek?: string; // vervangen door visualisatie
   v?: string;
 };

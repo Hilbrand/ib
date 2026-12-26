@@ -135,6 +135,12 @@ const HT_KOLOM: TableBaseColumn = {
   align: "right",
 };
 
+const SS_KOLOM: TableBaseColumn = {
+  title: "Studieschuld",
+  key: "studieschuld",
+  align: "right",
+};
+
 const MD_KOLOM: TableBaseColumn = {
   title: "Marginale Druk",
   key: "marginaleDruk",
@@ -273,6 +279,13 @@ export function bdKolommen(): DataTableColumns<BelastingDrukResultaatType> {
   return BD_KOLOMMEN;
 }
 
+/**
+ * Voegt de kolom met aflossing van de studieschuld toe voor de kolom netto inkomen.
+ */
+export function metStudieschuldKolom(kolommen: DataTableColumns<any>): DataTableColumns<any> {
+  return kolommen.flatMap((kolom) => (kolom === NI_KOLOM ? [SS_KOLOM, kolom] : [kolom]));
+}
+
 export default {
   biHuurKolommen,
   biKoopKolommen,
@@ -280,4 +293,5 @@ export default {
   mdKoopKolommen,
   vjHuurKolommen,
   bdKolommen,
+  metStudieschuldKolom,
 };

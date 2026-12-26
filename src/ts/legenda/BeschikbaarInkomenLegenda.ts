@@ -63,6 +63,9 @@ export class BeschikbaarInkomenLegenda extends Legenda {
       },
       { naam: "inkomstenbelasting box 1", bedrag: this.geld(b.ibBox1) },
     ];
+    if (b.studieschuld !== undefined) {
+      ld.totals.push({ naam: "aflossing studieschuld", bedrag: this.geld(b.studieschuld) });
+    }
     return ld;
   }
 

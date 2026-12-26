@@ -22,6 +22,7 @@ import iack from "../belasting/inkomensafhankelijkecombinatiekorting";
 import kbs from "../belasting/kinderbijslag";
 import kgb from "../belasting/kindgebonden_budget";
 import hra from "../belasting/hypotheekrente_aftrek.js";
+import studieschuld from "../belasting/studieschuld";
 import zt from "../belasting/zorgtoeslag";
 
 import {
@@ -31,6 +32,7 @@ import {
   InvoerGegevensType,
   LeeftijdType,
   PersoonType,
+  StudieschuldType,
   VisualisatieType,
   WonenType,
   WoningType,
@@ -41,6 +43,7 @@ export class Berekenen {
   vis: VisualisatieType;
   personen: PersoonType[];
   wonen: WonenType;
+  studieschuld?: StudieschuldType;
   algemeneGegevens: BerekenInvoerType;
   jaar: string;
 
@@ -49,6 +52,7 @@ export class Berekenen {
     this.vis = gegevens.visualisatie;
     this.personen = gegevens.personen;
     this.wonen = gegevens.wonen;
+    this.studieschuld = gegevens.studieschuld;
     this.jaar = jaar;
     this.algemeneGegevens = this.berekenAlgemeneGegevens(gegevens);
   }
@@ -171,6 +175,14 @@ export class Berekenen {
         )
       : hraMax;
 
+    const aflossingStudieschuld = studieschuld.aflossing(
+      this.jaar,
+      // Alleen het inkomen van de partner telt mee, niet dat van eventuele andere volwassenen.
+      toetsingsInkomen + (anderenArbeidsinkomen[0] || 0),
+      this.personen,
+      this.studieschuld
+    );
+
     // Arbeidsloon - ibBox1 + kortingen + hypotheekrenteaftrek
     let nettoloon = arbeidsinkomen - nettoBelasting;
 
@@ -186,7 +198,8 @@ export class Berekenen {
       (nettoZonderKinderbijslag ? 0 : this.algemeneGegevens.kinderbijslag) +
       kindgebondenBudget +
       zorgtoeslag +
-      huurtoeslag;
+      huurtoeslag -
+      (aflossingStudieschuld || 0);
 
     return {
       brutoloon: brutoloon,
@@ -212,6 +225,7 @@ export class Berekenen {
       hraMax: hraMax,
       kb: this.algemeneGegevens.kinderbijslag,
       kgb: kindgebondenBudget,
+      studieschuld: aflossingStudieschuld,
     } as BerekenResultaatType;
   }
 }

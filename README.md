@@ -80,6 +80,22 @@ https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/br
 Maximaal vermogen zorgtoeslag:
 https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-vermogen-zorgtoeslag
 
+## Studieschuld
+
+Aflossing van een studieschuld van de eerste persoon volgens de regels SF35 en SF15.
+Het wettelijk maandbedrag is een annuïteit op basis van de schuld, de rente en de resterende looptijd.
+Er wordt afgelost naar draagkracht: een percentage van het toetsingsinkomen (inclusief partner) boven de vrijstelling,
+met als maximum het wettelijk maandbedrag. De vrijstelling is hoger met een partner of als alleenstaande ouder.
+De formules zijn gelijk aan die van de rekenhulp van DUO: https://duo.nl/particulier/rekenhulp-studiefinanciering.jsp
+DUO gebruikt het inkomen van 2 jaar geleden; hier is aangenomen dat dit gelijk is aan het getoonde inkomen.
+Een studieschuld van de partner en de regels SF15-oud en levenlanglerenkrediet worden niet ondersteund.
+
+https://duo.nl/particulier/studieschuld-terugbetalen/berekening-maandbedrag.jsp
+
+https://duo.nl/particulier/studieschuld-terugbetalen/terugbetalingsregels.jsp
+
+https://duo.nl/particulier/rente/rente-voor-terugbetalers.jsp
+
 # Sotfware Ontwikkelomgeving
 
 ## Recommended IDE Setup

@@ -24,6 +24,8 @@ import {
   PeriodeType,
   PersoonType,
   SalarisVerhogingType,
+  StudieschuldRegelType,
+  StudieschuldType,
   VisualisatieType,
   VisualisatieTypeType,
   WonenType,
@@ -159,6 +161,24 @@ function wonenNavigatieNaarJson(queryParams: any[]): WonenType {
   }
   return wonen;
 }
+
+function studieschuldNavigatieNaarJson(queryParam?: string): StudieschuldType | undefined {
+  const [regel, schuld, rente, looptijd] = queryParam?.split(KEY_VALUE_SPLIT) || [];
+
+  if (!Object.values(StudieschuldRegelType).includes(regel as StudieschuldRegelType)) {
+    return undefined;
+  }
+  const maxLooptijd = data.STUDIESCHULD.REGELS[regel].looptijd;
+  const positief = (v: string) => Math.max(0, Number(v) || 0);
+
+  return {
+    regel: regel as StudieschuldRegelType,
+    schuld: positief(schuld),
+    rente: positief(rente),
+    looptijd: Math.min(maxLooptijd, positief(looptijd) || maxLooptijd),
+  };
+}
+
 export function standardVisualisatie(): VisualisatieType {
   return {
     type: VisualisatieTypeType.G,
@@ -242,6 +262,10 @@ export function navigatieNaarJson(query: NavigatieType): InvoerGegevensType {
   copyNavigatieNaarJson(query?.p, basis.personen, personenNavigatieNaarJson);
   copyNavigatieNaarJson(query?.w, basis.wonen, wonenNavigatieNaarJson);
   copyNavigatieNaarJson(query?.v || query?.grafiek, basis.visualisatie, visualisatieNavigatieNaarJson);
+  const studieschuld = studieschuldNavigatieNaarJson(query?.s);
+  if (studieschuld) {
+    basis.studieschuld = studieschuld;
+  }
   return basis;
 }
 
@@ -281,6 +305,12 @@ function wonenJsonNaarNavigatie(wonen: WonenType): any[] {
   return nav;
 }
 
+// s=<regel>;<schuld>;<rentepercentage>;<resterende looptijd in jaren>, alleen aanwezig als er een studieschuld is.
+
+function studieschuldJsonNaarNavigatie(studieschuld: StudieschuldType): any[] {
+  return [studieschuld.regel, studieschuld.schuld || 0, studieschuld.rente || 0, studieschuld.looptijd || 0];
+}
+
 function visualisatieJsonNaarNavigatie(vis: VisualisatieType): any[] {
   const sv = vis.svt == SalarisVerhogingType.A ? vis.sv_abs : vis.sv_p;
   const em = vis.extraMaand ? "t" : "f";
@@ -292,6 +322,7 @@ export function jsonNaarNavigatie(json: InvoerGegevensType): NavigatieType {
     tab: json.tab,
     p: jsonArrayNaarNavigatie(personenJsonNaarNavigatie(json.personen)),
     w: jsonArrayNaarNavigatie(wonenJsonNaarNavigatie(json.wonen)),
+    ...(json.studieschuld && { s: jsonArrayNaarNavigatie(studieschuldJsonNaarNavigatie(json.studieschuld)) }),
     v: jsonArrayNaarNavigatie(visualisatieJsonNaarNavigatie(json.visualisatie)),
   };
 }

@@ -30,5 +30,10 @@
         wordt uitgekeerd. Dit is dus niet direct te koppelen aan de effectief te betalen belasting.
       </dd>
     </dl>
+    <p>
+      Bij een studieschuld kan ook de aflossing aan DUO worden meegenomen. Die hangt af van het inkomen en verlaagt het
+      beschikbaar inkomen en verhoogt de marginale druk. DUO kijkt naar het inkomen van 2 jaar geleden. In de berekening
+      is aangenomen dat dit inkomen gelijk is aan het getoonde inkomen. De aflossing telt niet mee in de belastingdruk.
+    </p>
   </n-space>
 </template>

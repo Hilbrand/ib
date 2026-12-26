@@ -34,6 +34,7 @@ import {
   biKoopKolommen,
   bdKolommen,
   vjHuurKolommen,
+  metStudieschuldKolom,
 } from "../ts/tabellen/tabel_kolommen";
 import algemeen from "../ts/berekeningen/algemeen";
 import { maakBestandsnaam } from "../ts/samenvatting";
@@ -49,7 +50,11 @@ const data = ref();
 const downloadCsv = () =>
   tableRef.value?.downloadCsv({ keepOriginalData: true, fileName: maakBestandsnaam(props.gegevens) });
 
-const kolommen = computed<DataTableColumns>(() => {
+const kolommen = computed<DataTableColumns>(() =>
+  props.gegevens.studieschuld ? metStudieschuldKolom(basisKolommen()) : basisKolommen()
+);
+
+function basisKolommen(): DataTableColumns {
   const huur = props.gegevens.wonen.woning_type === WoningType.HUUR;
   switch (props.gegevens.tab) {
     case TabType.BI:
@@ -61,7 +66,7 @@ const kolommen = computed<DataTableColumns>(() => {
     case TabType.VJ:
       return huur ? vjHuurKolommen(props.gegevens.personen) : biKoopKolommen();
   }
-});
+}
 
 let timer: NodeJS.Timeout | null = null;
 
