@@ -169,6 +169,26 @@ test("Bereken 2024 beschikbaar inkomen 80000 alleenstaande, koop", () => {
   expect(berekening).toEqual(expected);
 });
 
+test("Zonder franchise wordt pensioenpremie over het hele brutoloon berekend", () => {
+  const gegevens = alleenstaandeKoop("bi");
+  gegevens.personen[0].pensioenPremiePercentage = 6;
+  gegevens.personen.push({
+    leeftijd: LeeftijdType.V,
+    inkomen_type: InkomenType.BRUTO,
+    bruto_inkomen: 30_000,
+    pensioenFranchise: 0,
+    pensioenPremiePercentage: 5,
+  });
+  const zonderFranchise = bereken(20_000, gegevens, VisualisatieTypeType.T);
+  expect(zonderFranchise.pensioenPremie).toBe(1_200);
+  expect(zonderFranchise.arbeidsinkomen).toBe(18_800);
+
+  gegevens.personen[1] = { leeftijd: LeeftijdType.V, inkomen_type: InkomenType.BRUTO, bruto_inkomen: 28_500 };
+  expect({ ...zonderFranchise, anderenArbeidsinkomen: [28_500] }).toEqual(
+    bereken(20_000, gegevens, VisualisatieTypeType.T)
+  );
+});
+
 test("Pensioenpremie van partner verlaagt inkomen voor toeslagen", () => {
   const metPartner = (partner: PersoonType) => {
     const gegevens = alleenstaande2KinderenHuur("bi");

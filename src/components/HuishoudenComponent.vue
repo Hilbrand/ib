@@ -53,6 +53,7 @@
               </div>
               <div v-if="volwassene(index)">
                 <label :for="index + 'franchise'">Pensioen Franchise</label>
+                <PensioenUitleg />
                 <n-input-number
                   placeholder="Pensioen Franchise"
                   :input-props="{ id: index + 'franchise' }"
@@ -102,6 +103,7 @@
 
 <script>
 import belasting_data from "@/js/belasting/belasting_data";
+import PensioenUitleg from "./PensioenUitleg.vue";
 
 const MAX_PERSONEN = 8;
 
@@ -115,6 +117,9 @@ for (const [k, v] of Object.entries(belasting_data.LEEFTIJDEN)) {
 }
 
 export default {
+  components: {
+    PensioenUitleg,
+  },
   setup() {
     return {
       personOptions,

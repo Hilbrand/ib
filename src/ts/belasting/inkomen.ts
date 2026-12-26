@@ -123,9 +123,7 @@ function anderePersonenBelastbaarLoon(jaar: string, brutolonen: number[], person
   return brutolonen.map((brutoloon, index) => {
     const { pensioenFranchise, pensioenPremiePercentage } = anderen[index];
 
-    return pensioenFranchise > 0
-      ? brutoloon - pensioenPremie(jaar, brutoloon, pensioenFranchise, pensioenPremiePercentage || 0)
-      : brutoloon;
+    return brutoloon - pensioenPremie(jaar, brutoloon, pensioenFranchise || 0, pensioenPremiePercentage || 0);
   });
 }
 

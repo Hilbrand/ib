@@ -86,15 +86,12 @@ export class Berekenen {
     const hoofdpersoon = this.personen[0];
     const aow = hoofdpersoon.leeftijd == LeeftijdType.AOW;
     // Pensioen Premie
-    const pensioenPremie =
-      hoofdpersoon.pensioenFranchise > 0
-        ? inkomen.pensioenPremie(
-            this.jaar,
-            brutoloon,
-            hoofdpersoon.pensioenFranchise,
-            hoofdpersoon.pensioenPremiePercentage
-          )
-        : 0;
+    const pensioenPremie = inkomen.pensioenPremie(
+      this.jaar,
+      brutoloon,
+      hoofdpersoon.pensioenFranchise || 0,
+      hoofdpersoon.pensioenPremiePercentage || 0
+    );
     const arbeidsinkomen = brutoloon - pensioenPremie;
     const anderenArbeidsinkomen = inkomen.anderePersonenBelastbaarLoon(this.jaar, anderenBrutoloon, this.personen);
 

@@ -209,6 +209,19 @@ test("json naar navigatie", () => {
   expect(jsonNaarNavigatie(jsonHuur)).toEqual(queryHuur);
 });
 
+test("Premie percentage zonder franchise blijft behouden", () => {
+  const personen = navigatieNaarJson({ p: "V;V,30000;V,P50;V" }).personen;
+  personen.forEach((p) => (p.pensioenPremiePercentage = 6));
+  const query = jsonNaarNavigatie({ ...navigatieNaarJson({}), personen });
+
+  expect(query.p).toBe("V,0,6;V,30000,0,6;V,P50,0,6;V,0,6");
+  navigatieNaarJson(query).personen.forEach((p, index) => {
+    expect(p).toMatchObject({ pensioenFranchise: 0, pensioenPremiePercentage: 6 });
+    expect(p.bruto_inkomen).toBe(personen[index].bruto_inkomen);
+    expect(p.percentage).toBe(personen[index].percentage);
+  });
+});
+
 test("Franchise zonder premie percentage geeft geldige navigatie", () => {
   const json = navigatieNaarJson({ p: "V;V,30000" });
   json.personen[1].pensioenFranchise = 17000;
