@@ -208,3 +208,10 @@ test("oude navigatie 9 naar json ", () => {
 test("json naar navigatie", () => {
   expect(jsonNaarNavigatie(jsonHuur)).toEqual(queryHuur);
 });
+
+test("Franchise zonder premie percentage geeft geldige navigatie", () => {
+  const json = navigatieNaarJson({ p: "V;V,30000" });
+  json.personen[1].pensioenFranchise = 17000;
+
+  expect(jsonNaarNavigatie(json).p).toBe("V;V,30000,17000,0");
+});

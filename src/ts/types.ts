@@ -149,7 +149,7 @@ export type BerekenResultaatType = {
   arbeidsinkomen: number; // belastbaar loon (brutoloon - pensioen premie)
   toetsingsInkomen: number;
   pensioenPremie: number;
-  anderenArbeidsinkomen?: number[];
+  anderenArbeidsinkomen?: number[]; // brutoloon van de andere volwassenen
   ibBox1: number;
   nettoloon: number; // belastbaar loon - ibBox1 + AHK + AK + HT
   nettoInkomen: number; // netto inkomen

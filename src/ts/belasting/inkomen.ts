@@ -112,6 +112,23 @@ function anderePersonenToetsInkomen(arbeidsinkomen: number, personen: PersoonTyp
     : [];
 }
 
+/**
+ * Trekt van het brutoloon van de andere volwassenen hun pensioenpremie af.
+ *
+ * @param brutolonen brutoloon per volwassene, zoals berekend door anderePersonenToetsInkomen
+ */
+function anderePersonenBelastbaarLoon(jaar: string, brutolonen: number[], personen: PersoonType[]): number[] {
+  const anderen = personen.slice(1).filter(isVolwassene);
+
+  return brutolonen.map((brutoloon, index) => {
+    const { pensioenFranchise, pensioenPremiePercentage } = anderen[index];
+
+    return pensioenFranchise > 0
+      ? brutoloon - pensioenPremie(jaar, brutoloon, pensioenFranchise, pensioenPremiePercentage || 0)
+      : brutoloon;
+  });
+}
+
 function isMeestVerdiener(arbeidsinkomen: number, andereInkomens: number[]): boolean {
   return andereInkomens.length != 0 && arbeidsinkomen > andereInkomens.reduce((min, _) => Math.max(min, _), 0);
 }
@@ -141,6 +158,7 @@ export default {
   algemeneHeffingsKorting,
   anderePersoonToetsInkomen,
   anderePersonenToetsInkomen,
+  anderePersonenBelastbaarLoon,
   arbeidskorting,
   hypotheekrenteaftrekVanaf2025,
   inkomstenBelasting,

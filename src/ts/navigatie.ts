@@ -257,7 +257,7 @@ function persoonJsonNaarNavigatie(persoon: PersoonType) {
       : alsVoegToe(persoon.bruto_inkomen, ",");
   const pensioen =
     persoon.pensioenFranchise && persoon.pensioenFranchise !== 0
-      ? "," + persoon.pensioenFranchise + "," + persoon.pensioenPremiePercentage
+      ? "," + persoon.pensioenFranchise + "," + (persoon.pensioenPremiePercentage || 0)
       : "";
 
   return persoon.leeftijd + inkomen + pensioen;

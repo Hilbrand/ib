@@ -51,7 +51,7 @@
                   <template #suffix>%</template>
                 </n-input-number>
               </div>
-              <div v-if="inkomenEersteVolwassene(index)">
+              <div v-if="volwassene(index)">
                 <label :for="index + 'franchise'">Pensioen Franchise</label>
                 <n-input-number
                   placeholder="Pensioen Franchise"
@@ -171,9 +171,6 @@ export default {
       let leeftijd = this.personenGegevens[index]["leeftijd"];
 
       return leeftijd == "V" || leeftijd == "AOW";
-    },
-    inkomenEersteVolwassene(index) {
-      return index === 0 && this.volwassene(index);
     },
     inkomenNietEersteVolwassene(index) {
       return index !== 0 && this.volwassene(index);
