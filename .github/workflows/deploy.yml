@@ -14,10 +14,14 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
-      - name: Install and Build 🔧
-        run: |
-          npm ci
-          npm run build
+      - name: Install dependencies 📦
+        run: npm ci
+
+      - name: Run tests 🧪
+        run: npm run test
+
+      - name: Build 🔨
+        run: npm run build
 
       - name: Upload static files as artifact
         id: deployment
