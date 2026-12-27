@@ -55,8 +55,8 @@ const personenJson: PersoonType[] = [
 ];
 const wonenQuery: string = "huur;123";
 const wonenJson: WonenType = { woning_type: WoningType.HUUR, huur: 123, rente: 14686.2, woz: 398000 };
-const standaardJaar: string | number = 2027;
-const standaardJaar2: string | number = 2026;
+const standaardJaar: string = "2027";
+const standaardJaar2: string = "2026";
 const grafiekOud6Query: string = "jaar;1,2;p;4;12345";
 const grafiekOud7Query: string = standaardJaar + ";jaar;1,2;p;4;12345";
 const grafiekOud9Query: string = "g;" + standaardJaar + ";jaar;1,2;100;p;4;12345";
@@ -64,8 +64,8 @@ const visualisatieQuery: string = "g;" + standaardJaar + ";" + standaardJaar2 + 
 
 const visualisatieJson: VisualisatieType = {
   type: VisualisatieTypeType.G,
-  jaar: standaardJaar,
-  jaar2: standaardJaar2,
+  jaar: +standaardJaar,
+  jaar2: +standaardJaar2,
   periode: PeriodeType.JAAR,
   extraMaand: false,
   van_tot: [1, 2],

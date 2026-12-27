@@ -87,11 +87,11 @@ export type VisualisatieType = {
   /**
    * Jaar dat getoond wordt in legenda.
    */
-  jaar: string;
+  jaar: string | number;
   /**
    * Jaar dat wordt gebruikt bij vergelijken met ander jaar.
    */
-  jaar2: string;
+  jaar2: string | number;
   /**
    * Cijfers tonen per jaar of maand.
    */
