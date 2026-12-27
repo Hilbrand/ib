@@ -41,6 +41,10 @@ export function telKinderen(personen: PersoonType[]): number {
   return personen.length - telVolwassenen(personen);
 }
 
+export function heeftKindJongerDan12(personen: PersoonType[]): boolean {
+  return telPersonen(personen, LeeftijdType.K05) + telPersonen(personen, LeeftijdType.K611) > 0;
+}
+
 export function toeslagenPartner(personen: PersoonType[]): boolean {
   return telVolwassenen(personen) > 1;
 }
@@ -88,6 +92,7 @@ export default {
   isVolwassene,
   eenVerdiener,
   heeftInkomen,
+  heeftKindJongerDan12,
   negatiefIsNul,
   positiefIsNul,
   telKinderen,

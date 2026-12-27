@@ -23,6 +23,8 @@ import { JaarVergelijken } from "./JaarVergelijken";
 import { BerekenModel } from "./BerekenModel";
 import functies from "../functies";
 
+const STANDAARD_STAP: number = 100;
+
 function berekenenMethode(gegevens: InvoerGegevensType): BerekenModel {
   let berekenen: BerekenModel;
 
@@ -67,9 +69,11 @@ function berekenTabelData(gegevens: InvoerGegevensType): BerekenResultaatType[] 
   let berekenen = berekenenMethode(gegevens);
   let vis = gegevens.visualisatie;
   let series = [];
+  // Een leeg veld of 0 als stap zou een oneindige lus geven.
+  const stap = vis.stap > 0 ? vis.stap : STANDAARD_STAP;
 
-  for (let i = vis.van_tot[0]; i <= vis.van_tot[1]; i += vis.stap) {
-    let idx = Math.round((i - vis.van_tot[0]) / vis.stap);
+  for (let i = vis.van_tot[0]; i <= vis.van_tot[1]; i += stap) {
+    let idx = Math.round((i - vis.van_tot[0]) / stap);
 
     series[idx] = berekenen.bereken(Math.round(i), true);
   }

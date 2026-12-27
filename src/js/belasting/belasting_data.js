@@ -482,9 +482,11 @@ const KBS = {
 
 // Eigenwoningforfait
 // https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
+// kSchuldFactor: aftrek bij geen of kleine eigenwoningschuld (Wet Hillen)
+// https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/eigenwoningforfait/geen_of_een_kleine_eigenwoningschuld
 const EWF = {
   2027: {
-    kSchuldFactor: 0.8001,
+    kSchuldFactor: 0.67067,
     ewf: [
       {
         woz: { van: 0, tm: 12500 },
@@ -514,7 +516,7 @@ const EWF = {
     ],
   },
   2026: {
-    kSchuldFactor: 0.8001,
+    kSchuldFactor: 0.71867,
     ewf: [
       {
         woz: { van: 0, tm: 12500 },
@@ -544,7 +546,7 @@ const EWF = {
     ],
   },
   2025: {
-    kSchuldFactor: 0.8001,
+    kSchuldFactor: 0.76667,
     ewf: [
       {
         woz: { van: 0, tm: 12500 },
@@ -574,7 +576,7 @@ const EWF = {
     ],
   },
   PD2025: {
-    kSchuldFactor: 0.8001,
+    kSchuldFactor: 0.76667,
     ewf: [
       {
         woz: { van: 0, tm: 12500 },
@@ -604,7 +606,7 @@ const EWF = {
     ],
   },
   2024: {
-    kSchuldFactor: 0.8001,
+    kSchuldFactor: 0.8,
     ewf: [
       {
         woz: { van: 0, tm: 12500 },
@@ -634,7 +636,7 @@ const EWF = {
     ],
   },
   2023: {
-    kSchuldFactor: 0.8333,
+    kSchuldFactor: 0.83333,
     ewf: [
       {
         woz: { van: 0, tm: 12500 },

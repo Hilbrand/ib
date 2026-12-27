@@ -137,6 +137,7 @@ export type BerekenInvoerType = {
   toeslagenpartner: boolean;
   aow: boolean;
   kinderbijslag: number;
+  kindJongerDan12: boolean;
   maxKindgebondenBudget: number;
   nk?: number;
   huren: boolean;
